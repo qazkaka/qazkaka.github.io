@@ -1,3 +1,4 @@
+export type HelpFile = "support.html" | "PrivacyPolicy.html";
 export type Locale = "en" | "ja";
 export const basePath = "/comfy-pocket";
 export const sitePath = (locale: Locale) =>

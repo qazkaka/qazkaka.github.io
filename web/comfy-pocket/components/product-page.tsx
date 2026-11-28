@@ -8,6 +8,7 @@ import {
   ImagePlus,
   Laptop,
   LockKeyhole,
+  Puzzle,
   Monitor,
   Repeat2,
   Server,
@@ -18,6 +19,8 @@ import {
   Wifi,
 } from "lucide-react";
 import { asset, copy, sitePath, type Locale } from "@/lib/content";
+import { extensionCopy, extensionRepository } from "@/lib/extension";
+import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { ScreenExplorer } from "./screen-explorer";
 import { FAQ } from "./faq";
@@ -33,6 +36,7 @@ const featureIcons = {
 };
 export function ProductPage({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const extension = extensionCopy[locale];
   return (
     <>
       <a href="#main" className="skip-link">
@@ -309,6 +313,33 @@ export function ProductPage({ locale }: { locale: Locale }) {
           </a>
         </section>
         <section
+          className="container extension-section"
+          aria-labelledby="extension"
+        >
+          <div className="extension-card">
+            <span className="extension-icon">
+              <Puzzle size={30} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+            <div className="extension-copy">
+              <p className="eyebrow">{extension.label}</p>
+              <h2 id="extension">{extension.title}</h2>
+              <p>{extension.summary}</p>
+            </div>
+            <div className="extension-links">
+              <Button asChild className="primary-button">
+                <a href={`${sitePath(locale)}support.html#extension`}>
+                  {extension.guide}
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+              <a className="text-link" href={extensionRepository}>
+                {extension.repository}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+        <section
           className="section container faq-section"
           aria-labelledby="faq-heading"
         >
@@ -345,26 +376,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
           </div>
         </section>
       </main>
-      <footer className="container site-footer">
-        <div className="footer-top">
-          <a href={sitePath(locale)} className="brand">
-            <img src={asset("icon-512.png")} width="28" height="28" alt="" />
-            <span>Comfy Pocket</span>
-          </a>
-          <nav aria-label={locale === "ja" ? "フッター" : "Footer"}>
-            <a href={`${sitePath(locale)}support.html`}>{t.support}</a>
-            <a href={`${sitePath(locale)}PrivacyPolicy.html`}>{t.privacy}</a>
-            <a href="/">
-              {t.allApps}
-              <ArrowUpRight size={12} aria-hidden="true" />
-            </a>
-          </nav>
-        </div>
-        <div className="footer-bottom">
-          <p>{t.unofficial}</p>
-          <span>© {new Date().getFullYear()} qazkaka</span>
-        </div>
-      </footer>
+      <SiteFooter locale={locale} />
     </>
   );
 }

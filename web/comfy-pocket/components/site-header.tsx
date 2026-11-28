@@ -1,9 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { asset, copy, sitePath, type Locale } from "@/lib/content";
+import {
+  asset,
+  copy,
+  sitePath,
+  type HelpFile,
+  type Locale,
+} from "@/lib/content";
 import { Button } from "./ui/button";
-export function SiteHeader({ locale }: { locale: Locale }) {
+export function SiteHeader({
+  locale,
+  helpFile,
+}: {
+  locale: Locale;
+  helpFile?: HelpFile;
+}) {
   const t = copy[locale];
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -33,14 +45,18 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           }
         >
           {["features", "screens", "get-started"].map((id, i) => (
-            <a key={id} href={`#${id}`}>
+            <a key={id} href={`${helpFile ? sitePath(locale) : ""}#${id}`}>
               {t.nav[i]}
             </a>
           ))}
         </nav>
         <div className="header-actions">
           <nav className="language-switch" aria-label={t.language}>
-            <a href={sitePath(other)} lang={other} hrefLang={other}>
+            <a
+              href={`${sitePath(other)}${helpFile ?? ""}`}
+              lang={other}
+              hrefLang={other}
+            >
               {other === "ja" ? "日本語" : "EN"}
               <ArrowUpRight size={12} aria-hidden="true" />
             </a>
@@ -68,7 +84,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         hidden={!open}
       >
         {["features", "screens", "get-started"].map((id, i) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+          <a
+            key={id}
+            href={`${helpFile ? sitePath(locale) : ""}#${id}`}
+            onClick={() => setOpen(false)}
+          >
             {t.nav[i]}
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>

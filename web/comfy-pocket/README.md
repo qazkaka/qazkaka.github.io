@@ -1,6 +1,6 @@
 # Comfy Pocket website
 
-Comfy Pocketの英語・日本語の紹介サイトです。Next.js / React、Tailwind CSS、shadcn/ui + Radix UI、Lucide、Motion、Magic UIを使用します。GitHub Pagesで既存の `/comfy-pocket/` と `/comfy-pocket/ja/` に静的配信できます。
+Comfy Pocketの英語・日本語の紹介・サポートサイトです。Next.js / React、Tailwind CSS、shadcn/ui + Radix UI、Lucide、Motion、Magic UIを使用します。GitHub Pagesで既存の `/comfy-pocket/` と `/comfy-pocket/ja/` に静的配信できます。
 
 ## 開発
 
@@ -32,7 +32,9 @@ PlaywrightはPC・スマートフォンで、日英ページ、全14画面の切
 ## 編集する場所
 
 - `lib/content.ts`: 日英の本文・スクリーンショット説明
-- `components/product-page.tsx`: ページの構成
+- `components/product-page.tsx`: 紹介ページの構成
+- `app/(en)/` と `app/ja/` の `support.html/page.tsx`、`PrivacyPolicy.html/page.tsx`: サポートとポリシーの本文
+- `lib/extension.ts`: 拡張ノードの紹介と導入手順
 - `components/screen-explorer.tsx`: 端末・画面切り替え
 - `app/globals.css`: 配色、余白、画面幅、ダーク表示
 - `lib/metadata.ts`: 言語ごとのタイトル、canonical、hreflang、OGP
@@ -48,6 +50,6 @@ npm run build
 npm run export-pages
 ```
 
-`../../comfy-pocket/index.html`、`../../comfy-pocket/ja/index.html`、`../../comfy-pocket/_next/` が配信用の成果物です。これらをソースと一緒にコミットします。既存のブランチ公開方式とルートの `.nojekyll` を維持し、GitHub Pagesの公開設定は変更しません。
+`../../comfy-pocket/` とその `ja/` にある `index.html`、`support.html`、`PrivacyPolicy.html`、および共通の `_next/` が配信用の成果物です。これらをソースと一緒にコミットします。既存のブランチ公開方式とルートの `.nojekyll` を維持してください。
 
-サポートとプライバシーポリシーは `../../comfy-pocket/` 内の既存HTMLが原本です。ビルド時にプレビュー用にコピーし、本文とURLを維持します。`export-pages` はホームのHTMLと `_next/` だけを書き換えます。
+ビルド時には、Next.jsが生成するサポートとプライバシーポリシーのHTMLを、公開中の `.html` URLで配信できる形に変換します。

@@ -1,8 +1,17 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
-for (const path of ["index.html", "ja/index.html", "404.html"]) {
+import { readFile, rm, writeFile } from "node:fs/promises";
+import { homePages, helpPages } from "./pages.mjs";
+
+for (const path of [...homePages, ...helpPages, "404.html"]) {
   const file = new URL(`../out/${path}`, import.meta.url);
-  const html = await readFile(file, "utf8");
+  const isHelpPage = helpPages.includes(path);
+  // Next exports these routes as directories. Serve them at the original
+  // .html file URLs on GitHub Pages and in the production preview.
+  const source = isHelpPage
+    ? new URL(`../out/${path}/index.html`, import.meta.url)
+    : file;
+  const html = await readFile(source, "utf8");
+  if (isHelpPage) await rm(file, { recursive: true });
   const hashes = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
     .filter(([, attrs]) => !/\bsrc=/.test(attrs))
     .map(
@@ -19,5 +28,5 @@ for (const path of ["index.html", "ja/index.html", "404.html"]) {
   );
 }
 console.log(
-  "Added hash-based Content Security Policies to both languages and the 404 page.",
+  "Added hash-based Content Security Policies to the exported pages.",
 );
