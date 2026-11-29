@@ -238,23 +238,6 @@ h3 {
   position: relative;
   z-index: 2;
 }
-.availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  font-size: 10px;
-  color: var(--muted);
-  margin-bottom: 49px;
-}
-.availability > span {
-  width: 5px;
-  height: 5px;
-  background: var(--purple);
-  border-radius: 50%;
-}
 .hero-eyebrow {
   font-size: 10px;
   margin-bottom: 20px;
@@ -877,7 +860,7 @@ html[lang="en"] h1 {
 .faq-list {
   margin-bottom: 20px;
 }
-.soon-section {
+.download-section {
   padding: 65px 40px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -886,44 +869,29 @@ html[lang="en"] h1 {
     radial-gradient(ellipse at center bottom, var(--soft), transparent 75%),
     var(--surface);
 }
-.soon-section > img {
+.download-section > img {
   margin: 0 auto 24px;
   border-radius: 16px;
 }
-.soon-section h2 {
+.download-section h2 {
   font-size: 32px;
 }
-.soon-section > p {
+.download-section > p {
   color: var(--muted);
   font-size: 12px;
   margin-top: 15px;
 }
-.store-labels {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 28px;
+.app-store-badge {
+  display: inline-block;
+  flex: none;
+  border-radius: 7px;
 }
-.store-labels > span {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  column-gap: 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 10px 18px;
-  text-align: left;
-  font-size: 13px;
-  line-height: 1.5;
+.app-store-badge > img {
+  height: 44px;
+  width: auto;
 }
-.store-labels svg {
-  grid-row: span 2;
-  color: var(--purple);
-}
-.store-labels small {
-  font-size: 7px;
-  letter-spacing: 0.14em;
-  color: var(--muted);
+.download-button {
+  margin-top: 20px;
 }
 .site-footer {
   margin-top: 76px;
@@ -1054,10 +1022,6 @@ html[lang="en"] h1 {
   }
   .hero-copy {
     max-width: 560px;
-  }
-  .availability {
-    margin-bottom: 30px;
-    font-size: 9px;
   }
   h1 {
     font-size: clamp(33px, 6.9vw, 51px);
@@ -1234,10 +1198,10 @@ html[lang="en"] h1 {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .soon-section {
+  .download-section {
     padding: 45px 20px;
   }
-  .soon-section h2 {
+  .download-section h2 {
     font-size: 27px;
   }
   .footer-top {
@@ -1530,27 +1494,16 @@ html[lang="en"] h1 {
   .faq-answer {
     font-size: 11px;
   }
-  .soon-section h2 {
+  .download-section h2 {
     font-size: 23px;
   }
-  .soon-section > p {
+  .download-section > p {
     font-size: 10px;
   }
-  .soon-section > img {
+  .download-section > img {
     width: 52px;
     height: 52px;
     border-radius: 13px;
-  }
-  .store-labels {
-    gap: 8px;
-  }
-  .store-labels > span {
-    font-size: 11px;
-    padding: 10px 12px;
-    column-gap: 9px;
-  }
-  .store-labels small {
-    font-size: 6px;
   }
   .site-footer {
     margin-top: 52px;
@@ -1585,10 +1538,6 @@ html[lang="en"] h1 {
   html[lang="en"] h1 {
     font-size: 42px;
   }
-  .availability {
-    font-size: 8px;
-    padding-inline: 7px;
-  }
   .hero-buttons {
     gap: 12px;
   }
@@ -1600,11 +1549,7 @@ html[lang="en"] h1 {
     font-size: 9px;
     padding-inline: 10px;
   }
-  .store-labels > span {
-    padding-inline: 10px;
-    font-size: 10px;
-  }
-  .soon-section h2 {
+  .download-section h2 {
     font-size: 20px;
   }
 }
@@ -1669,7 +1614,7 @@ html[lang="en"] h1 {
   .explorer-copy p,
   .faq-answer,
   .privacy-copy > p:not(.eyebrow),
-  .soon-section > p {
+  .download-section > p {
     font-size: 12px;
   }
   .feature h3,

@@ -25,7 +25,8 @@ export const apps = [
     tagline: "創作の続きを、\n手のひらから。",
     description:
       "PCで動かしているComfyUIを、いつものスマートフォンやタブレットから。ワークフローの操作も、生成した画像の確認も手元で。",
-    platforms: ["iPhone", "iPad", "Android"],
+    platforms: ["iPhone", "iPad"],
+    appStore: "https://apps.apple.com/jp/app/comfy-pocket/id6839639853",
     category: "ComfyUI モバイルクライアント",
     href: "/comfy-pocket/",
     support: "/comfy-pocket/support.html",
@@ -33,7 +34,8 @@ export const apps = [
     icon: "/comfy-pocket/images/icon-512.png",
     screenshot: "/comfy-pocket/images/screens/ja/iphone-03-result.jpg",
     screenshotAlt: "Comfy Pocketで生成した画像を確認する画面",
-    detail: "ご利用にはPC上で動くComfyUIが必要です。",
+    detail:
+      "ご利用にはPC上で動くComfyUIが必要です。Android版は公開準備中です。",
   },
 ] as const;
 export type App = (typeof apps)[number];

@@ -37,12 +37,22 @@ export function AppCard({ app }: { app: App }) {
             </li>
           ))}
         </ul>
-        <Button asChild className="app-button">
-          <a href={app.href}>
-            {app.name}を詳しく見る
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-        </Button>
+        <div className="app-actions">
+          <Button asChild className="app-button">
+            <a href={app.href}>
+              {app.name}を詳しく見る
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+          {"appStore" in app && (
+            <Button asChild className="app-button">
+              <a href={app.appStore}>
+                App Storeからダウンロード
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
+          )}
+        </div>
         <p className="app-note">{app.detail}</p>
       </div>
       <a

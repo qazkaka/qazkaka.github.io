@@ -27,6 +27,12 @@ test("homepage links, hydration, images and legacy pages work", async ({
   await expect(
     page.getByRole("link", { name: "Comfy Pocketを詳しく見る" }),
   ).toHaveAttribute("href", "/comfy-pocket/");
+  await expect(
+    page.getByRole("link", { name: "App Storeからダウンロード" }),
+  ).toHaveAttribute(
+    "href",
+    "https://apps.apple.com/jp/app/comfy-pocket/id6839639853",
+  );
   await page.getByRole("button", { name: "ものクログ", exact: true }).click();
   await expect(
     page.getByRole("link", { name: "使い方・お問い合わせ" }),

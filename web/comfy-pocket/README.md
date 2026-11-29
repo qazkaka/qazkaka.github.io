@@ -39,7 +39,7 @@ PlaywrightはPC・スマートフォンで、日英ページ、全14画面の切
 - `app/globals.css`: 配色、余白、画面幅、ダーク表示
 - `lib/metadata.ts`: 言語ごとのタイトル、canonical、hreflang、OGP
 
-公開準備中のため、ストアのダウンロードリンクは設置していません。通知機能の説明と動作条件は既存のサポートページに合わせています。実測データがないため、Rechartsによるグラフは追加していません。
+iPhone・iPad版のApp StoreリンクとSafari用のSmart App Bannerは、`lib/content.ts` のアプリIDを参照します。日英の公式バッジはAppleのApp Store Marketing Toolsから取得しています。通知機能の説明と動作条件は既存のサポートページに合わせています。実測データがないため、Rechartsによるグラフは追加していません。
 
 shadcn/uiとMagic UIの部品は同じリポジトリの `web/monoklog/` から再利用しています。Magic UIのBlurFadeは、JavaScript無効時も本文が表示され、動きを減らす設定を尊重する実装です。利用条件は `THIRD_PARTY_NOTICES.md` を参照してください。
 

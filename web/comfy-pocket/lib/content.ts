@@ -4,27 +4,31 @@ export const basePath = "/comfy-pocket";
 export const sitePath = (locale: Locale) =>
   `${basePath}/${locale === "ja" ? "ja/" : ""}`;
 export const asset = (path: string) => `${basePath}/images/${path}`;
+export const appStoreId = "6839639853";
+export const appStoreUrl = (locale: Locale) =>
+  `https://apps.apple.com/${locale === "ja" ? "jp" : "us"}/app/comfy-pocket/id${appStoreId}`;
+
 export const copy = {
   ja: {
     title: "Comfy Pocket — 自宅のComfyUIを、手のひらに。",
     description:
-      "PCで動かしているComfyUIを、iPhone・iPad・Androidから。ワークフローの実行、画像の保存・共有、出力フォルダーの整理まで、手のひらで。",
+      "PCで動かしているComfyUIを、iPhone・iPadから。ワークフローの実行、画像の保存・共有、出力フォルダーの整理まで、手のひらで。",
     nav: ["できること", "アプリの画面", "はじめかた"],
     skip: "本文へ移動",
     language: "表示言語",
     menu: "メニュー",
     close: "閉じる",
-    badge: "App Store・Google Playで公開準備中",
     eyebrow: "YOUR COMFYUI. IN YOUR POCKET.",
     heading: ["自宅のComfyUIを、", "手のひらに。"],
     lead: "ひらめいたら、スマホから。いつものPCのワークフローに写真やプロンプトを送って、生成・編集・保存まで。つくる時間を、もっと身近に。",
-    primary: "アプリの画面を見る",
-    secondary: "はじめかた",
+    viewScreens: "アプリの画面を見る",
+    download: "App Storeからダウンロード",
+    androidStatus: "Android版は公開準備中です。",
     heroCaption: "あなたのPCで生成。スマホで、次のひらめきへ。",
     connected: "いつものComfyUIにつながる",
     run: "生成したら、そのまま次の入力に",
     facts: [
-      "iPhone・iPad・Android",
+      "iPhone・iPadに対応",
       "自分のPC・サーバーで生成",
       "アカウント登録不要",
     ],
@@ -56,7 +60,7 @@ export const copy = {
     previous: "前の画面",
     next: "次の画面",
     demoNote:
-      "スクリーンショットはデモ用サーバーで撮影したサンプルです。アプリは日本語・英語に対応しています。",
+      "スクリーンショットはデモ用サーバーで撮影したサンプルです。アプリは日本語・英語に対応しています。Androidの画面は公開準備中のバージョンです。",
     featuresEyebrow: "MADE FOR YOUR CREATIVE FLOW",
     featuresTitle: "ひらめきの、その先も。",
     features: [
@@ -77,7 +81,7 @@ export const copy = {
       },
       {
         title: "生成の進み具合が分かる",
-        text: "iPhoneのライブアクティビティ、Androidの通知で進捗を確認。OSによる動作条件はサポートをご覧ください。",
+        text: "iPhoneのライブアクティビティで進捗を確認。OSによる動作条件はサポートをご覧ください。",
         icon: "bell",
       },
       {
@@ -114,7 +118,7 @@ export const copy = {
       },
       {
         title: "対応するスマホ・タブレット",
-        text: "iOS・iPadOS 17以降、またはAndroid 10以降に対応しています。",
+        text: "公開中のiPhone・iPad版には、iOS・iPadOS 17以降が必要です。",
       },
     ],
     guide: "接続手順を詳しく見る",
@@ -138,11 +142,11 @@ export const copy = {
       {
         question: "アプリを閉じても通知されますか？",
         answer:
-          "Androidでは通知を有効にすると、バックグラウンドでも実行状態を確認します。iOS 26以降ではアプリを閉じたあとも確認を続けますが、強制終了やOSの制限で止まることがあります。以前のiOSでは、バックグラウンドに移ってから約30秒で確認が止まります。詳しくはサポートページをご覧ください。",
+          "iOS 26以降ではアプリを閉じたあとも確認を続けますが、強制終了やOSの制限で止まることがあります。以前のiOSでは、バックグラウンドに移ってから約30秒で確認が止まります。詳しくはサポートページをご覧ください。",
       },
     ],
-    soonTitle: "つくる場所を、もっと自由に。",
-    soonText: "Comfy Pocketは、App StoreとGoogle Playで公開準備中です。",
+    downloadTitle: "Comfy Pocketをダウンロード",
+    downloadText: "iPhone・iPad版をApp Storeで配信中です。",
     support: "サポート",
     privacy: "プライバシーポリシー",
     allApps: "qazkakaのアプリ",
@@ -152,23 +156,23 @@ export const copy = {
   en: {
     title: "Comfy Pocket — Your ComfyUI, in your pocket.",
     description:
-      "Your own ComfyUI, from iPhone, iPad and Android. Run workflows, save and share images, and browse your PC’s outputs from your phone.",
+      "Your own ComfyUI, from iPhone and iPad. Run workflows, save and share images, and browse your PC’s outputs from your phone.",
     nav: ["Features", "The app", "Get started"],
     skip: "Skip to content",
     language: "Language",
     menu: "Menu",
     close: "Close",
-    badge: "Coming soon to the App Store & Google Play",
     eyebrow: "YOUR COMFYUI. IN YOUR POCKET.",
     heading: ["Your ComfyUI.", "A little closer."],
     lead: "An idea, a photo, a few words. Send them to the workflows on your own PC, then generate, edit and save — right from your phone. Make room for your next idea.",
-    primary: "Explore the app",
-    secondary: "Get started",
+    viewScreens: "Explore the app",
+    download: "Download on the App Store",
+    androidStatus: "The Android version is in preparation.",
     heroCaption: "Made on your PC. Ready for your next idea.",
     connected: "Connected to your own ComfyUI",
     run: "From a finished image to your next input",
     facts: [
-      "iPhone, iPad & Android",
+      "For iPhone and iPad",
       "Generated on your own PC",
       "No account required",
     ],
@@ -200,7 +204,7 @@ export const copy = {
     previous: "Previous screen",
     next: "Next screen",
     demoNote:
-      "Screenshots use a demo server and sample images. The app is available in English and Japanese.",
+      "Screenshots use a demo server and sample images. The app is available in English and Japanese. Android screenshots show a pre-release version.",
     featuresEyebrow: "MADE FOR YOUR CREATIVE FLOW",
     featuresTitle: "Keep the ideas moving.",
     features: [
@@ -221,7 +225,7 @@ export const copy = {
       },
       {
         title: "Keep an eye on progress",
-        text: "Follow runs with Live Activities on iPhone and notifications on Android. Check Support for OS-specific conditions.",
+        text: "Follow runs with Live Activities on iPhone. Check Support for OS-specific conditions.",
         icon: "bell",
       },
       {
@@ -258,7 +262,7 @@ export const copy = {
       },
       {
         title: "A compatible phone or tablet",
-        text: "iOS or iPadOS 17 or later, or Android 10 or later.",
+        text: "The iPhone and iPad app requires iOS or iPadOS 17 or later.",
       },
     ],
     guide: "Read the connection guide",
@@ -282,11 +286,11 @@ export const copy = {
       {
         question: "Will I get notified after closing the app?",
         answer:
-          "With notifications enabled, Android continues checking the run in the background. iOS 26 and later can also keep checking, but force-quitting or OS restrictions may stop it. Earlier iOS versions stop checking after about 30 seconds in the background. See Support for details.",
+          "With notifications enabled, iOS 26 and later can keep checking, but force-quitting or OS restrictions may stop it. Earlier iOS versions stop checking after about 30 seconds in the background. See Support for details.",
       },
     ],
-    soonTitle: "Make room for your next idea.",
-    soonText: "Comfy Pocket is coming soon to the App Store and Google Play.",
+    downloadTitle: "Get Comfy Pocket",
+    downloadText: "Available on the App Store for iPhone and iPad.",
     support: "Support",
     privacy: "Privacy policy",
     allApps: "Apps by qazkaka",

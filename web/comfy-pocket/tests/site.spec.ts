@@ -22,6 +22,26 @@ for (const locale of ["en", "ja"] as Locale[]) {
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page).toHaveTitle(t.title);
     await expect(page.locator("h1")).toContainText(t.heading[0]);
+    const storeUrl =
+      locale === "ja"
+        ? "https://apps.apple.com/jp/app/comfy-pocket/id6839639853"
+        : "https://apps.apple.com/us/app/comfy-pocket/id6839639853";
+    const storeLinks = page.getByRole("link", { name: t.download });
+    await expect(storeLinks).toHaveCount(2);
+    for (const link of await storeLinks.all())
+      await expect(link).toHaveAttribute("href", storeUrl);
+    await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveAttribute(
+      "content",
+      "app-id=6839639853",
+    );
+    await expect
+      .poll(() =>
+        page
+          .locator(".app-store-badge img")
+          .evaluate((img: HTMLImageElement) => img.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `https://qazkaka.github.io${sitePath(locale)}`,

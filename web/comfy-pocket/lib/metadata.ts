@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { asset, copy, sitePath, type HelpFile, type Locale } from "./content";
+import {
+  appStoreId,
+  asset,
+  copy,
+  sitePath,
+  type HelpFile,
+  type Locale,
+} from "./content";
 
 export function metadataFor(locale: Locale, file?: HelpFile): Metadata {
   const t = copy[locale];
@@ -29,6 +36,7 @@ export function metadataFor(locale: Locale, file?: HelpFile): Metadata {
         "x-default": path("en"),
       },
     },
+    itunes: file ? null : { appId: appStoreId },
     icons: { icon: asset("favicon.png"), apple: asset("apple-touch-icon.png") },
     openGraph: {
       type: "website",

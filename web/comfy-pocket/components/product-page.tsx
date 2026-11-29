@@ -18,7 +18,7 @@ import {
   Sparkles,
   Wifi,
 } from "lucide-react";
-import { asset, copy, sitePath, type Locale } from "@/lib/content";
+import { appStoreUrl, asset, copy, sitePath, type Locale } from "@/lib/content";
 import { extensionCopy, extensionRepository } from "@/lib/extension";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -37,6 +37,7 @@ const featureIcons = {
 export function ProductPage({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const extension = extensionCopy[locale];
+  const store = appStoreUrl(locale);
   return (
     <>
       <a href="#main" className="skip-link">
@@ -46,10 +47,6 @@ export function ProductPage({ locale }: { locale: Locale }) {
       <main id="main">
         <section className="hero container" aria-labelledby="hero-heading">
           <div className="hero-copy">
-            <p className="availability">
-              <span aria-hidden="true" />
-              {t.badge}
-            </p>
             <p className="eyebrow hero-eyebrow">{t.eyebrow}</p>
             <h1 id="hero-heading">
               {t.heading[0]}
@@ -58,20 +55,22 @@ export function ProductPage({ locale }: { locale: Locale }) {
             </h1>
             <p className="hero-lead">{t.lead}</p>
             <div className="hero-buttons">
-              <Button asChild size="lg" className="primary-button">
-                <a href="#screens">
-                  {t.primary}
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </Button>
-              <a className="subtle-link" href="#get-started">
-                {t.secondary}
+              <a className="app-store-badge" href={store}>
+                <img
+                  src={asset(`app-store-${locale}.svg`)}
+                  alt={t.download}
+                  width={locale === "ja" ? 109 : 120}
+                  height={40}
+                />
+              </a>
+              <a className="subtle-link" href="#screens">
+                {t.viewScreens}
                 <ArrowDown size={16} aria-hidden="true" />
               </a>
             </div>
             <p className="hero-platforms">
               <Smartphone size={15} aria-hidden="true" />
-              iOS 17+ <span>·</span> iPadOS 17+ <span>·</span> Android 10+
+              iOS 17+ <span>·</span> iPadOS 17+
             </p>
           </div>
           <div className="hero-visual">
@@ -352,8 +351,8 @@ export function ProductPage({ locale }: { locale: Locale }) {
           </div>
         </section>
         <section
-          className="container soon-section"
-          aria-labelledby="soon-heading"
+          className="container download-section"
+          aria-labelledby="download-heading"
         >
           <img
             src={asset("icon-512.png")}
@@ -362,18 +361,15 @@ export function ProductPage({ locale }: { locale: Locale }) {
             height="64"
             loading="lazy"
           />
-          <h2 id="soon-heading">{t.soonTitle}</h2>
-          <p>{t.soonText}</p>
-          <div className="store-labels">
-            <span>
-              <Smartphone size={18} aria-hidden="true" />
-              App Store<small>COMING SOON</small>
-            </span>
-            <span>
-              <Monitor size={18} aria-hidden="true" />
-              Google Play<small>COMING SOON</small>
-            </span>
-          </div>
+          <h2 id="download-heading">{t.downloadTitle}</h2>
+          <p>{t.downloadText}</p>
+          <Button asChild size="lg" className="primary-button download-button">
+            <a href={store}>
+              {t.download}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+          <p>{t.androidStatus}</p>
         </section>
       </main>
       <SiteFooter locale={locale} />
