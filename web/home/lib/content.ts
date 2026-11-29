@@ -8,6 +8,7 @@ export const apps = [
     description:
       "持ち物も、欲しい物も、手放した物も。写真や使った記録と一緒に、自分だけのコレクションを育てるアプリです。",
     platforms: ["iPhone", "iPad"],
+    appStore: "https://apps.apple.com/jp/app/id6833710021",
     category: "持ち物・コレクション管理",
     href: "/monoklog/",
     support: "/monoklog/support.html",

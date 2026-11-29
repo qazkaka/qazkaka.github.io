@@ -6,7 +6,20 @@ export const metadata: Metadata = {
   description:
     "持ち物を楽しむ「ものクログ」と、ComfyUIを手元で操作する「Comfy Pocket」。個人で開発しているアプリをご紹介します。",
   alternates: { canonical: "/" },
-  icons: { icon: "/monoklog/images/favicon.png" },
+  icons: {
+    icon: [
+      {
+        url: "/homepage-assets/favicon-v1.png",
+        type: "image/png",
+        sizes: "32x32",
+      },
+      {
+        url: "/homepage-assets/favicon-v1.svg",
+        type: "image/svg+xml",
+        sizes: "any",
+      },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: "ja_JP",

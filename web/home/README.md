@@ -35,6 +35,7 @@ CSPはビルドされたインラインスクリプトのSHA-256ハッシュを�
 GitHub Pagesの既存の公開方式・`.nojekyll` を使用できます。公開はソースと上記出力をGitHubに反映したときに行われます。
 
 - `app/page.tsx`: トップページの構成
+- `assets/`: サイト共通の「q.」ファビコン（SVGと32px PNG）。ビルド時に `homepage-assets/` へコピーします。
 - `app/globals.css`: 色・レイアウト・レスポンシブ表示・動きを減らす設定
 - `lib/content.ts`: トップページに掲載するアプリ情報と既存リンク
 - `components/`: shadcn/ui + Radix UI、Lucide、Motion + Magic UI
