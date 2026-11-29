@@ -230,6 +230,15 @@ export function ProductPage({ locale }: { locale: Locale }) {
                   </div>
                   <h3>{feature.title}</h3>
                   <p>{feature.text}</p>
+                  {feature.icon === "folder" && (
+                    <a
+                      className="text-link feature-extension-link"
+                      href="#extension"
+                    >
+                      {extension.learnMore}
+                      <ArrowDown size={15} aria-hidden="true" />
+                    </a>
+                  )}
                 </BlurFade>
               );
             })}

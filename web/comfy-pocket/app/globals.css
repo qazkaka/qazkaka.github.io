@@ -1628,6 +1628,24 @@ html[lang="en"] h1 {
   }
 }
 
+.feature-extension-link {
+  margin-top: 12px;
+}
+.extension-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+}
+.extension-comparison > div {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.extension-comparison dt {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
 .extension-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

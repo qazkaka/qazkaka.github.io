@@ -1,7 +1,11 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { copy, sitePath } from "../lib/content";
-import { extensionCopy, extensionRepository } from "../lib/extension";
+import {
+  extensionCopy,
+  extensionRepository,
+  extensionZip,
+} from "../lib/extension";
 
 for (const locale of ["en", "ja"] as const) {
   test(`${locale}: the extension, support and privacy pages are connected at their public URLs`, async ({
@@ -12,6 +16,9 @@ for (const locale of ["en", "ja"] as const) {
     const home = sitePath(locale);
     const other = sitePath(locale === "ja" ? "en" : "ja");
     await page.goto(home);
+    await expect(
+      page.getByRole("link", { name: extension.learnMore }),
+    ).toHaveAttribute("href", "#extension");
     const card = page.getByRole("region", { name: extension.title });
     await expect(
       card.getByRole("link", { name: extension.repository }),
@@ -19,6 +26,10 @@ for (const locale of ["en", "ja"] as const) {
     await card.getByRole("link", { name: extension.guide }).click();
     await expect(page).toHaveURL(`${home}support.html#extension`);
     await expect(page.locator("#extension")).toHaveText(extension.supportTitle);
+    const guide = page.getByRole("region", { name: extension.supportTitle });
+    await expect(
+      guide.getByRole("link", { name: extension.zipLink }),
+    ).toHaveAttribute("href", extensionZip);
     await expect(
       page.getByRole("link", { name: extension.supportTitle }),
     ).toHaveAttribute("href", "#extension");
