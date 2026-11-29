@@ -6,6 +6,13 @@ if (!html.includes("/homepage-assets/_next/"))
   throw new Error("Unexpected asset prefix");
 // Only these two destinations belong to this build. App directories are read-only.
 await mkdir(new URL("homepage-assets/", root), { recursive: true });
+await cp(
+  new URL("homepage-assets/", output),
+  new URL("homepage-assets/", root),
+  {
+    recursive: true,
+  },
+);
 await cp(new URL("_next/", output), new URL("homepage-assets/_next/", root), {
   recursive: true,
 });

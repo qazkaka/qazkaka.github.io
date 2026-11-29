@@ -28,11 +28,26 @@ test("homepage links, hydration, images and legacy pages work", async ({
     page.getByRole("link", { name: "Comfy Pocketを詳しく見る" }),
   ).toHaveAttribute("href", "/comfy-pocket/");
   await expect(
-    page.getByRole("link", { name: "App Storeからダウンロード" }),
+    page
+      .locator(".comfy-pocket")
+      .getByRole("link", { name: "App Storeからダウンロード" }),
   ).toHaveAttribute(
     "href",
     "https://apps.apple.com/jp/app/comfy-pocket/id6839639853",
   );
+  await expect(
+    page
+      .locator(".monoklog")
+      .getByRole("link", { name: "App Storeからダウンロード" }),
+  ).toHaveAttribute("href", "https://apps.apple.com/jp/app/id6833710021");
+  await expect(
+    page.locator('link[rel="icon"][type="image/svg+xml"]'),
+  ).toHaveAttribute("href", "/homepage-assets/favicon-v1.svg");
+  for (const extension of ["svg", "png"]) {
+    expect(
+      (await request.get(`/homepage-assets/favicon-v1.${extension}`)).status(),
+    ).toBe(200);
+  }
   await page.getByRole("button", { name: "ものクログ", exact: true }).click();
   await expect(
     page.getByRole("link", { name: "使い方・お問い合わせ" }),
