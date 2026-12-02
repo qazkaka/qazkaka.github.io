@@ -21,6 +21,7 @@ import {
 import { appStoreUrl, asset, copy, sitePath, type Locale } from "@/lib/content";
 import { extensionCopy, extensionRepository } from "@/lib/extension";
 import { SiteFooter } from "./site-footer";
+import { UpdatePreview } from "./update-preview";
 import { SiteHeader } from "./site-header";
 import { ScreenExplorer } from "./screen-explorer";
 import { FAQ } from "./faq";
@@ -197,6 +198,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
             </p>
           </div>
         </section>
+        <UpdatePreview locale={locale} />
         <section
           id="features"
           className="section container features-section"

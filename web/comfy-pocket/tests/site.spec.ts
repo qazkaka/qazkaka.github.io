@@ -86,6 +86,18 @@ for (const locale of ["en", "ja"] as Locale[]) {
         screens[device].at(-1)!.title[locale],
       );
     }
+    const preview = page.locator("#version-1-1");
+    await expect(preview.getByRole("heading", { level: 2 })).toHaveText(
+      locale === "ja" ? "バージョン1.1 プレビュー" : "Version 1.1 preview",
+    );
+    const previewImages = preview.getByRole("img");
+    await expect(previewImages).toHaveCount(3);
+    for (const image of await previewImages.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
     expect(errors).toEqual([]);
   });
   test(`${locale}: keyboard tabs, FAQ and language links work`, async ({

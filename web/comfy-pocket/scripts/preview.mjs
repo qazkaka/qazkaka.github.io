@@ -10,6 +10,7 @@ const types = {
   ".json": "application/json",
   ".txt": "text/plain",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",

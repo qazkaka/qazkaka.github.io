@@ -34,7 +34,7 @@ export const extensionCopy = {
     deleteSetup:
       "削除は初期設定で無効です。必要な場合は、拡張ノードのフォルダー内で config.example.json を config.json にコピーし、次のように設定します。設定変更後のComfyUIの再起動は不要です。",
     deleteApp:
-      "アプリの「ファイル管理」で「PCのファイルも削除」をオンにします。削除した元ファイルは復元できません。",
+      "アプリの「ファイル管理」で「PCのファイルも削除」をオンにします。拡張ノード1.2以降では、通常はPCの input または output 内の .trash に移動します。既定の保持期間は7日です。整理される前ならPCで元の場所に戻せます。古い拡張ノードや trash_days が 0 の設定では即時削除されます。",
     access:
       "ComfyUIに接続できる人はファイルを一覧でき、PC側で削除を許可すると削除もできます。自宅のLANやVPNで利用し、インターネットに公開する場合は認証付きのHTTPSリバースプロキシを使ってください。",
   },
@@ -69,7 +69,7 @@ export const extensionCopy = {
     deleteSetup:
       "Deletion is disabled by default. To enable it, copy config.example.json to config.json in the extension folder and use this setting. ComfyUI reads the change without a restart.",
     deleteApp:
-      "Turn on Also Delete Files on PC in the app’s File Management settings. Deleting an original file cannot be undone.",
+      "Turn on Also Delete Files on PC in the app’s File Management settings. With extension 1.2 or later, files normally move to .trash inside input or output on the PC. The default retention period is seven days. Move the file back on the PC before the trash is cleaned up. Earlier extensions and trash_days set to 0 delete files immediately.",
     access:
       "Anyone who can reach ComfyUI can list files and, if deletion is enabled on the PC, delete them. Use your local network or a VPN. For internet access, use an HTTPS reverse proxy with authentication.",
   },

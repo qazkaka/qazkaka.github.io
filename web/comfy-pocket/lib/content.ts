@@ -137,7 +137,7 @@ export const copy = {
       {
         question: "どのワークフローを取り込めますか？",
         answer:
-          "ComfyUIの「Export (API)」で書き出したJSONに対応しています。必要なモデルとカスタムノードは、接続先のComfyUIに用意してください。画面形式のJSONやPNG内のワークフローには対応していません。",
+          "ComfyUIの「Export (API)」で書き出したJSONに対応しています。必要なモデルとカスタムノードは、接続先のComfyUIに用意してください。画面形式のJSONは取り込めません。バージョン1.1では、API形式の実行情報を含むサーバー上のPNGからも取り込めます。",
       },
       {
         question: "アプリを閉じても通知されますか？",
@@ -281,7 +281,7 @@ export const copy = {
       {
         question: "Which workflows can I import?",
         answer:
-          "Import the JSON from ComfyUI’s “Export (API)”. The required models and custom nodes must be installed on the connected ComfyUI server. UI-format JSON and workflows embedded in PNG files are not supported.",
+          "Import the JSON from ComfyUI’s “Export (API)”. The required models and custom nodes must be installed on the connected ComfyUI server. UI-format JSON is unsupported. Version 1.1 also imports workflows from server PNG files that contain API-format run data.",
       },
       {
         question: "Will I get notified after closing the app?",
