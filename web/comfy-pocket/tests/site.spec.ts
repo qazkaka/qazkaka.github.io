@@ -91,7 +91,7 @@ for (const locale of ["en", "ja"] as Locale[]) {
       locale === "ja" ? "バージョン1.1 プレビュー" : "Version 1.1 preview",
     );
     const previewImages = preview.getByRole("img");
-    await expect(previewImages).toHaveCount(3);
+    await expect(previewImages).toHaveCount(4);
     for (const image of await previewImages.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect

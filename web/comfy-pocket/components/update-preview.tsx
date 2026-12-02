@@ -3,7 +3,8 @@ import { asset, type Locale } from "@/lib/content";
 const preview = {
   ja: {
     title: "バージョン1.1 プレビュー",
-    intro: "iPhone・iPadとAndroidの1.1ビルドを、アプリ内のデモで撮影しました。",
+    intro:
+      "iPhone・iPhone Duo・iPad・Androidの1.1ビルドを、アプリ内のデモで撮影しました。",
     screens: [
       {
         device: "iPhone",
@@ -24,6 +25,15 @@ const preview = {
         height: 1032,
       },
       {
+        device: "iPhone Duo",
+        file: "iphone-duo-server",
+        title: "内側ディスプレイでサーバーを操作",
+        description:
+          "本体を開くと、広い画面で接続状況や履歴、サーバーの出力にアクセスできます。",
+        width: 860,
+        height: 605,
+      },
+      {
         device: "Android",
         file: "android-rerun",
         title: "結果からもう一度実行",
@@ -39,7 +49,7 @@ const preview = {
   en: {
     title: "Version 1.1 preview",
     intro:
-      "Screens from the iPhone, iPad, and Android 1.1 builds, captured using the in-app demo.",
+      "Screens from the iPhone, iPhone Duo, iPad, and Android 1.1 builds, captured using the in-app demo.",
     screens: [
       {
         device: "iPhone",
@@ -58,6 +68,15 @@ const preview = {
           "See GPU and system memory and the run queue. Disk space for the output folder requires Comfy Pocket Files 1.2 or later.",
         width: 774,
         height: 1032,
+      },
+      {
+        device: "iPhone Duo",
+        file: "iphone-duo-server",
+        title: "Manage your server on the inner display",
+        description:
+          "Unfold iPhone Duo to manage the connection, history, and server outputs on a wider display.",
+        width: 860,
+        height: 605,
       },
       {
         device: "Android",
