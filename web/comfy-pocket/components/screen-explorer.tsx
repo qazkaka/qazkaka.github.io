@@ -12,6 +12,14 @@ import {
   type Device,
   type Locale,
 } from "@/lib/content";
+/** Pixel sizes of the WebP screenshots for each device. */
+const stageSize: Record<Device, { width: number; height: number }> = {
+  iphone: { width: 553, height: 1200 },
+  ipad: { width: 1050, height: 1400 },
+  duo: { width: 1400, height: 985 },
+  android: { width: 675, height: 1200 },
+};
+
 export function ScreenExplorer({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const [device, setDevice] = useState<Device>("iphone");
@@ -109,12 +117,12 @@ export function ScreenExplorer({ locale }: { locale: Locale }) {
             <img
               className="explorer-screenshot"
               src={asset(
-                `screens/${locale}/${screens[id][Math.min(selected, screens[id].length - 1)].file}.jpg`,
+                `screens/${locale}/${screens[id][Math.min(selected, screens[id].length - 1)].file}.webp`,
               )}
               alt={`${deviceNames[id]} — ${screens[id][Math.min(selected, screens[id].length - 1)].title[locale]}`}
               loading="lazy"
-              width={id === "ipad" || id === "duo" ? 900 : 552}
-              height={id === "ipad" || id === "duo" ? 650 : 1200}
+              width={stageSize[id].width}
+              height={stageSize[id].height}
             />
           </div>
         </TabsContent>
@@ -128,7 +136,7 @@ export function ScreenExplorer({ locale }: { locale: Locale }) {
             <a
               className="noscript-link"
               key={id}
-              href={asset(`screens/${locale}/${screens[id][0].file}.jpg`)}
+              href={asset(`screens/${locale}/${screens[id][0].file}.webp`)}
             >
               {deviceNames[id]}
             </a>

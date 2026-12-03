@@ -65,7 +65,7 @@ for (const locale of ["en", "ja"] as Locale[]) {
         );
         await expect(panel.locator(".explorer-screenshot")).toHaveAttribute(
           "src",
-          `/comfy-pocket/images/screens/${locale}/${screen.file}.jpg`,
+          `/comfy-pocket/images/screens/${locale}/${screen.file}.webp`,
         );
         await expect
           .poll(() =>

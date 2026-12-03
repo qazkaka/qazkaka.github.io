@@ -25,7 +25,7 @@ npm run build-storybook -- --disable-telemetry
 
 Next.jsやStorybookがユーザー設定フォルダーに書き込めない環境では、`NEXT_TELEMETRY_DISABLED=1 STORYBOOK_DISABLE_TELEMETRY=1` を設定してください。Playwrightに既存のChromeを使う場合は `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e` で実行できます。
 
-PlaywrightはPC・スマートフォンで、日英ページ、全14画面の切り替えと画像の読み込み、矢印キー、FAQ、モバイルメニュー、320〜1440px幅、JavaScript無効時、既存サポート・プライバシーポリシーURLを検証します。axe-coreは両言語・明暗のWCAG 2 A/AA・2.1 AA自動検査を行います。自動検査に加え、キーボード操作と表示も確認してください。
+PlaywrightはPC・スマートフォンで、日英ページ、全22画面の切り替えと画像の読み込み、矢印キー、FAQ、モバイルメニュー、320〜1440px幅、JavaScript無効時、既存サポート・プライバシーポリシーURLを検証します。axe-coreは両言語・明暗のWCAG 2 A/AA・2.1 AA自動検査を行います。自動検査に加え、キーボード操作と表示も確認してください。
 
 `npm run storybook` で画面紹介、FAQ、ナビゲーション、ボタンを確認できます。
 

@@ -80,8 +80,8 @@ export function ProductPage({ locale }: { locale: Locale }) {
             <div className="hero-orbit orbit-two" aria-hidden="true" />
             <div className="hero-phone phone-back">
               <img
-                src={asset(`screens/${locale}/iphone-02-workflow.jpg`)}
-                width="552"
+                src={asset(`screens/${locale}/iphone-03-workflow.webp`)}
+                width="553"
                 height="1200"
                 alt={
                   locale === "ja"
@@ -93,8 +93,8 @@ export function ProductPage({ locale }: { locale: Locale }) {
             </div>
             <div className="hero-phone phone-front">
               <img
-                src={asset(`screens/${locale}/iphone-03-result.jpg`)}
-                width="552"
+                src={asset(`screens/${locale}/iphone-06-result.webp`)}
+                width="553"
                 height="1200"
                 alt={
                   locale === "ja"
@@ -146,7 +146,7 @@ export function ProductPage({ locale }: { locale: Locale }) {
               <span>YOUR CREATIVE SPACE</span>
             </div>
             <img
-              src={asset(`screens/${locale}/ipad-02-server-outputs.jpg`)}
+              src={asset(`screens/${locale}/ipad-07-server-outputs.webp`)}
               alt={
                 locale === "ja"
                   ? "iPadでサーバーの出力画像を一覧表示する画面"

@@ -8,39 +8,39 @@ const preview = {
     screens: [
       {
         device: "iPhone",
-        file: "iphone-comparison",
+        file: "iphone-05-comparison",
         title: "生成結果を並べて比較",
         description:
           "シード、または1つの数値設定だけを変えて実行し、結果を並べて確認できます。",
-        width: 660,
-        height: 1434,
+        width: 553,
+        height: 1200,
       },
       {
         device: "iPad",
-        file: "ipad-server-status",
+        file: "ipad-02-server-status",
         title: "サーバーの状態を確認",
         description:
           "GPU・メインメモリと実行待ちを確認できます。出力先のディスク空き容量の表示にはComfy Pocket Files 1.2以降が必要です。",
-        width: 774,
-        height: 1032,
+        width: 1050,
+        height: 1400,
       },
       {
         device: "iPhone Duo",
-        file: "iphone-duo-server",
+        file: "duo-01-server",
         title: "内側ディスプレイでサーバーを操作",
         description:
           "本体を開くと、広い画面で接続状況や履歴、サーバーの出力にアクセスできます。",
-        width: 860,
-        height: 605,
+        width: 1400,
+        height: 985,
       },
       {
         device: "Android",
-        file: "android-rerun",
+        file: "android-06-result",
         title: "結果からもう一度実行",
         description:
           "同じ設定を使って結果画面から再実行できます。ランダムに設定したシードは新しい値になります。",
-        width: 720,
-        height: 1280,
+        width: 675,
+        height: 1200,
       },
     ],
     notes:
@@ -53,39 +53,39 @@ const preview = {
     screens: [
       {
         device: "iPhone",
-        file: "iphone-comparison",
+        file: "iphone-05-comparison",
         title: "Compare results side by side",
         description:
           "Vary the seed or one numeric setting, then view the results together.",
-        width: 660,
-        height: 1434,
+        width: 553,
+        height: 1200,
       },
       {
         device: "iPad",
-        file: "ipad-server-status",
+        file: "ipad-02-server-status",
         title: "Check your server",
         description:
           "See GPU and system memory and the run queue. Disk space for the output folder requires Comfy Pocket Files 1.2 or later.",
-        width: 774,
-        height: 1032,
+        width: 1050,
+        height: 1400,
       },
       {
         device: "iPhone Duo",
-        file: "iphone-duo-server",
+        file: "duo-01-server",
         title: "Manage your server on the inner display",
         description:
           "Unfold iPhone Duo to manage the connection, history, and server outputs on a wider display.",
-        width: 860,
-        height: 605,
+        width: 1400,
+        height: 985,
       },
       {
         device: "Android",
-        file: "android-rerun",
+        file: "android-06-result",
         title: "Run again from a result",
         description:
           "Reuse the same settings directly from the result screen. Randomized seeds get new values.",
-        width: 720,
-        height: 1280,
+        width: 675,
+        height: 1200,
       },
     ],
     notes:
@@ -108,7 +108,7 @@ export function UpdatePreview({ locale }: { locale: Locale }) {
           <figure key={screen.file}>
             <div className="update-preview-image">
               <img
-                src={asset(`version-1-1/${locale}/${screen.file}.webp`)}
+                src={asset(`screens/${locale}/${screen.file}.webp`)}
                 alt={`${screen.device} · ${screen.title}`}
                 width={screen.width}
                 height={screen.height}

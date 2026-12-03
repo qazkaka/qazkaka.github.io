@@ -328,37 +328,73 @@ export const screens: Record<
       },
     },
     {
-      file: "iphone-02-workflow",
-      title: { ja: "入力する。あとは、実行。", en: "Your inputs. Then, Run." },
+      file: "iphone-03-workflow",
+      title: {
+        ja: "入力する。あとは、実行。",
+        en: "Your inputs. Then, Run.",
+      },
       text: {
         ja: "プロンプトやサイズを調整して、PCのワークフローを実行。",
         en: "Adjust your prompt and image size, then run the workflow on your PC.",
       },
     },
     {
-      file: "iphone-03-result",
+      file: "iphone-06-result",
       title: {
         ja: "できた一枚を、その先へ。",
         en: "An image. A new beginning.",
       },
       text: {
-        ja: "写真に保存、共有、次の入力へ。結果を次のひらめきにつなげます。",
-        en: "Save to Photos, share, or use as input. Keep your creative flow moving.",
+        ja: "保存、共有、次の入力へ。同じ設定でもう一度実行すると、シードだけが新しくなります。",
+        en: "Save, share or use it as input. Run again with the same settings and only the seed changes.",
       },
     },
     {
-      file: "iphone-04-server-outputs",
+      file: "iphone-05-comparison",
       title: {
-        ja: "PCの出力が、手元に並ぶ。",
-        en: "Your output folder, in hand.",
+        ja: "違いを、並べて比べる。",
+        en: "See the difference side by side.",
       },
       text: {
-        ja: "サーバーの出力を一覧で確認。見たい画像を、すぐに。",
-        en: "Browse your server’s outputs and find the image you want.",
+        ja: "シード、または1つの数値設定だけを変えて実行し、結果を並べて確認できます。",
+        en: "Vary the seed or one numeric setting, then compare the results together.",
       },
     },
     {
-      file: "iphone-05-use-as-input",
+      file: "iphone-10-mask",
+      title: {
+        ja: "描いたところだけ、描き直す。",
+        en: "Redraw just the part you paint.",
+      },
+      text: {
+        ja: "画像にマスクを描いて、編集する範囲を指定できます。",
+        en: "Paint a mask on an image to choose which part to edit.",
+      },
+    },
+    {
+      file: "iphone-11-missing-nodes",
+      title: {
+        ja: "実行する前に、足りないものを。",
+        en: "Know what’s missing before you run.",
+      },
+      text: {
+        ja: "接続先のPCにないノードやモデルを、実行前に確認できます。",
+        en: "Check for nodes and models your PC doesn’t have before you run.",
+      },
+    },
+    {
+      file: "iphone-12-import-png",
+      title: {
+        ja: "PCの画像から、ワークフローを。",
+        en: "Workflows from your PC’s images.",
+      },
+      text: {
+        ja: "ComfyUIが保存したPNGから、ワークフローを取り込めます。",
+        en: "Import a workflow from a PNG that ComfyUI saved.",
+      },
+    },
+    {
+      file: "iphone-08-use-as-input",
       title: {
         ja: "次のワークフローへ、直接。",
         en: "Straight into the next workflow.",
@@ -382,10 +418,10 @@ export const screens: Record<
       },
     },
     {
-      file: "ipad-02-server-outputs",
+      file: "ipad-07-server-outputs",
       title: {
-        ja: "たくさんの出力を、ひと目で。",
-        en: "More of your output, at once.",
+        ja: "PCの出力を、ひと目で。",
+        en: "Your outputs, at once.",
       },
       text: {
         ja: "広い画面を使って、サーバーの画像を探せます。",
@@ -393,25 +429,53 @@ export const screens: Record<
       },
     },
     {
-      file: "ipad-03-output",
-      title: { ja: "画像を、じっくり確かめる。", en: "Take a closer look." },
+      file: "ipad-09-output",
+      title: {
+        ja: "画像を、じっくり確かめる。",
+        en: "Take a closer look.",
+      },
       text: {
-        ja: "出力の詳細を開いて、保存や共有へ。",
-        en: "Open an output’s details to save or share it.",
+        ja: "できあがった画像を、画面いっぱいに表示。",
+        en: "View a result across the whole screen.",
+      },
+    },
+    {
+      file: "ipad-05-comparison",
+      title: {
+        ja: "比べる結果も、ゆったりと。",
+        en: "Room to compare.",
+      },
+      text: {
+        ja: "シードを変えた結果を、大きな画面に並べて確認。",
+        en: "Lay out results with different seeds on the larger screen.",
+      },
+    },
+    {
+      file: "ipad-02-server-status",
+      title: {
+        ja: "サーバーの様子が、わかる。",
+        en: "Know how your server is doing.",
+      },
+      text: {
+        ja: "メモリ、実行待ち、出力先の空き容量をまとめて確認できます。",
+        en: "Check memory, the run queue and free space for the output folder.",
       },
     },
   ],
   duo: [
     {
       file: "duo-01-server",
-      title: { ja: "開いた画面にも、自然に。", en: "Open up your workspace." },
+      title: {
+        ja: "開いた画面にも、自然に。",
+        en: "Open up your workspace.",
+      },
       text: {
         ja: "iPhone Duoの横長の画面で、サーバーを操作。",
         en: "Manage your server on the unfolded iPhone Duo display.",
       },
     },
     {
-      file: "duo-03-result",
+      file: "duo-06-result",
       title: {
         ja: "結果を、大きく楽しむ。",
         en: "Give your results some room.",
@@ -422,7 +486,7 @@ export const screens: Record<
       },
     },
     {
-      file: "duo-04-server-outputs",
+      file: "duo-07-server-outputs",
       title: {
         ja: "出力を、ゆったり並べる。",
         en: "A wider view of your outputs.",
@@ -430,6 +494,17 @@ export const screens: Record<
       text: {
         ja: "サーバーの出力画像をグリッドで確認できます。",
         en: "Browse your server’s output images in a spacious grid.",
+      },
+    },
+    {
+      file: "duo-05-comparison",
+      title: {
+        ja: "横長の画面で、見比べる。",
+        en: "Compare across a wider display.",
+      },
+      text: {
+        ja: "比較の結果を、広げた画面に並べて確認。",
+        en: "Lay out comparison results across the unfolded display.",
       },
     },
   ],
@@ -446,7 +521,7 @@ export const screens: Record<
       },
     },
     {
-      file: "android-02-workflow",
+      file: "android-03-workflow",
       title: {
         ja: "いつもの入力を、Androidで。",
         en: "Familiar inputs, on Android.",
@@ -457,14 +532,36 @@ export const screens: Record<
       },
     },
     {
-      file: "android-03-result",
+      file: "android-06-result",
       title: {
         ja: "できあがりを、すぐ手元に。",
         en: "The result, right in your hand.",
       },
       text: {
-        ja: "生成した画像の保存・共有も、スマホから。",
-        en: "Save and share generated images from your phone.",
+        ja: "保存・共有も、同じ設定での再実行も、スマホから。",
+        en: "Save, share or run again with the same settings from your phone.",
+      },
+    },
+    {
+      file: "android-05-comparison",
+      title: {
+        ja: "並べて比べるのも、Androidで。",
+        en: "Compare results on Android.",
+      },
+      text: {
+        ja: "シードを変えた結果を並べて、気に入った一枚を。",
+        en: "Lay out results with different seeds and pick your favorite.",
+      },
+    },
+    {
+      file: "android-02-server-status",
+      title: {
+        ja: "サーバーの様子を、スマホから。",
+        en: "Check your server from your phone.",
+      },
+      text: {
+        ja: "メモリ、実行待ち、出力先の空き容量を確認できます。",
+        en: "Check memory, the run queue and free space for the output folder.",
       },
     },
   ],
