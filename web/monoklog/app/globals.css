@@ -1708,13 +1708,19 @@ h2 {
 .hero-news {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  max-width: 100%;
+  min-height: 44px;
   margin-top: 22px;
-  padding: 6px 14px 6px 6px;
+  padding: 5px 10px 5px 5px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 12px;
   background: var(--surface);
-  font-size: 13px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
   color: inherit;
   text-decoration: none;
 }
@@ -1722,13 +1728,14 @@ h2 {
   border-color: var(--terracotta);
 }
 .hero-news-tag {
-  padding: 2px 10px;
-  border-radius: 999px;
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 6px;
   background: var(--terracotta);
   color: var(--surface);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 @media (prefers-color-scheme: dark) {
   :root {

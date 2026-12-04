@@ -120,8 +120,7 @@ export default function Home() {
               </div>
               <a href="#new" className="hero-news">
                 <span className="hero-news-tag">NEW 1.7</span>
-                未使用品の管理・まとめて記録
-                <ArrowDown size={14} aria-hidden="true" />
+                <span>未使用品管理・まとめて記録</span>
               </a>
               <h1 id="hero-title" className="serif">
                 好きなものと、
