@@ -1,10 +1,17 @@
 "use client";
+import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { screens, asset } from "@/lib/content";
 export function ScreenExplorer() {
+  const [hasSwitched, setHasSwitched] = useState(false);
+
   return (
-    <Tabs defaultValue="collection" className="screen-explorer">
+    <Tabs
+      defaultValue="collection"
+      className="screen-explorer"
+      onValueChange={() => setHasSwitched(true)}
+    >
       <div className="screen-tabs-scroll">
         <TabsList className="screen-tabs" aria-label="紹介するアプリの画面">
           {screens.map((screen) => (
@@ -44,13 +51,12 @@ export function ScreenExplorer() {
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
-          <div className="screen-visual">
+          <div
+            className="screen-visual"
+            data-transition={hasSwitched || undefined}
+          >
             <span className="visual-word" aria-hidden="true">
-              {screen.id === "collection"
-                ? "Collect."
-                : screen.id === "timeline"
-                  ? "Remember."
-                  : "Enjoy."}
+              {screen.word}
             </span>
             <div className="device explorer-device">
               <img

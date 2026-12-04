@@ -233,8 +233,10 @@ export default function Home() {
             </div>
             <div className="steps">
               <div>
-                <span className="step-number">01</span>
-                <BookOpen aria-hidden="true" />
+                <div className="step-marker" aria-hidden="true">
+                  <BookOpen />
+                  <span className="step-number">01</span>
+                </div>
                 <h3>写真で、集める。</h3>
                 <p>
                   お気に入りを一つずつ。
@@ -244,8 +246,10 @@ export default function Home() {
               </div>
               <ChevronRight className="step-chevron" aria-hidden="true" />
               <div>
-                <span className="step-number">02</span>
-                <Check aria-hidden="true" />
+                <div className="step-marker" aria-hidden="true">
+                  <Check />
+                  <span className="step-number">02</span>
+                </div>
                 <h3>使った日を、残す。</h3>
                 <p>
                   タップするだけで使用を記録。
@@ -255,8 +259,10 @@ export default function Home() {
               </div>
               <ChevronRight className="step-chevron" aria-hidden="true" />
               <div>
-                <span className="step-number">03</span>
-                <Heart aria-hidden="true" />
+                <div className="step-marker" aria-hidden="true">
+                  <Heart />
+                  <span className="step-number">03</span>
+                </div>
                 <h3>愛着を、育てる。</h3>
                 <p>
                   よく使うもの、久しぶりのもの。

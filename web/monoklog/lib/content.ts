@@ -3,6 +3,7 @@ export const asset = (name: string) => `/monoklog/images/${name}`;
 export const screens = [
   {
     id: "collection",
+    word: "Collect.",
     label: "持ち物",
     number: "01",
     title: "好きなものが、\n並ぶよろこび。",
@@ -19,6 +20,7 @@ export const screens = [
   },
   {
     id: "timeline",
+    word: "Remember.",
     label: "使った記録",
     number: "02",
     title: "使った日が、\n思い出になる。",
@@ -35,6 +37,7 @@ export const screens = [
   },
   {
     id: "wishlist",
+    word: "Wish.",
     label: "欲しい物",
     number: "03",
     title: "次に迎えたいものも、\n大切に選ぶ。",
@@ -51,6 +54,7 @@ export const screens = [
   },
   {
     id: "detail",
+    word: "Care.",
     label: "お手入れ",
     number: "04",
     title: "長く使うための、\n小さな記録。",
@@ -67,6 +71,7 @@ export const screens = [
   },
   {
     id: "calendar",
+    word: "Calendar.",
     label: "カレンダー",
     number: "05",
     title: "ものとの毎日を、\nひと月の景色に。",
@@ -83,6 +88,7 @@ export const screens = [
   },
   {
     id: "sharing",
+    word: "Share.",
     label: "画像で共有",
     number: "06",
     title: "お気に入りを、\n自分らしい一枚に。",
@@ -99,6 +105,7 @@ export const screens = [
   },
   {
     id: "statistics",
+    word: "Review.",
     label: "使用回数",
     number: "07",
     title: "よく使うものに、\n気づける。",
@@ -115,6 +122,7 @@ export const screens = [
   },
   {
     id: "widgets",
+    word: "Today.",
     label: "ウィジェット",
     number: "08",
     title: "今日は、\nこれを使おう。",
