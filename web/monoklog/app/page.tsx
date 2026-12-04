@@ -10,7 +10,10 @@ import {
   Heart,
   Images,
   LockKeyhole,
+  Archive,
+  Layers,
   Paintbrush,
+  Repeat,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -79,6 +82,20 @@ const extras = [
     note: "Pro",
   },
   {
+    id: "daily-use",
+    icon: Repeat,
+    title: "毎日使うものは、日数で。",
+    text: "PCやマウスなど毎日使うものは、使い始めてからの日数と1日あたりの費用で。いちいち記録しなくても大丈夫。",
+    note: "記録は無料 · 統計はPro",
+  },
+  {
+    id: "colors",
+    icon: Layers,
+    title: "カラーも、手放し方も。",
+    text: "配色のあるものはカラーを複数登録。手放したものは売却・処分に加えて「譲渡済み」でも残せます。",
+    note: "無料",
+  },
+  {
     id: "theme",
     icon: Paintbrush,
     title: "自分にしっくりくる、色で。",
@@ -101,6 +118,11 @@ export default function Home() {
                 <span className="tiny-dot" />
                 持ち物と、使った日の記録帳
               </div>
+              <a href="#new" className="hero-news">
+                <span className="hero-news-tag">NEW 1.7</span>
+                未使用品の管理・まとめて記録
+                <ArrowDown size={14} aria-hidden="true" />
+              </a>
               <h1 id="hero-title" className="serif">
                 好きなものと、
                 <br />
@@ -176,6 +198,153 @@ export default function Home() {
             </span>
           </div>
         </div>
+        <section
+          id="new"
+          className="section new-section"
+          aria-labelledby="new-title"
+        >
+          <div className="shell">
+            <div className="section-top">
+              <span className="section-label">NEW — VERSION 1.7</span>
+              <span className="section-aside">
+                持ち物を、見直すきっかけに。
+              </span>
+            </div>
+            <div className="section-heading">
+              <h2 id="new-title" className="serif">
+                1.7で、
+                <br className="mobile-break" />
+                もっと気軽に、もっと身軽に。
+              </h2>
+              <p>
+                使っていないものを見直す「未使用品の管理」と、今日使ったものを一度に残せる「まとめて記録」が加わりました。
+              </p>
+            </div>
+            <div className="groups-grid new-row">
+              <div className="groups-visual new-visual">
+                <div className="device group-device">
+                  <img
+                    src={asset("screens/iphone-10-unused.jpg")}
+                    width="640"
+                    height="1390"
+                    alt="統計の未使用品の管理。眠っている物8点・購入額・最初に使うまでの日数と、購入からの期間ごとの帯グラフ"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="group-circle" aria-hidden="true">
+                  <Archive size={28} />
+                </span>
+                <span className="group-note">残す？ 手放す？</span>
+              </div>
+              <div className="groups-copy">
+                <div>
+                  <span className="feature-badge">未使用品の管理 · Pro</span>
+                </div>
+                <h2 className="serif">
+                  買ったまま、
+                  <br />
+                  眠っていませんか？
+                </h2>
+                <p className="body-copy">
+                  新品のまま使っていないものを、統計でまとめて確認。
+                  <br />
+                  残すか手放すかを決めて、持ち物を見直すきっかけに。
+                </p>
+                <ul className="check-list">
+                  <li>
+                    <Check size={17} aria-hidden="true" />
+                    「眠っている物」「保管用」「手放す候補」に分けて一覧に
+                  </li>
+                  <li>
+                    <Check size={17} aria-hidden="true" />
+                    購入からの期間・カテゴリ・ブランド・購入額を表示
+                  </li>
+                  <li>
+                    <Check size={17} aria-hidden="true" />
+                    ものごとの扱いは、編集画面や長押しから設定（無料）
+                  </li>
+                </ul>
+                <a href="/monoklog/support.html#faq-new" className="text-link">
+                  未使用品の管理について詳しく
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+            <div className="groups-grid new-row new-row-flip">
+              <div className="groups-visual new-visual">
+                <div className="device group-device">
+                  <img
+                    src={asset("screens/iphone-11-bulk.jpg")}
+                    width="640"
+                    height="1390"
+                    alt="まとめて記録の画面。前回の組み合わせ・昨日と同じの候補と、よく使う物から4点を選んだ状態"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="group-circle" aria-hidden="true">
+                  <Check size={30} />
+                </span>
+                <span className="group-note">今日は、この4つ。</span>
+              </div>
+              <div className="groups-copy">
+                <div>
+                  <span className="feature-badge">
+                    まとめて記録 · 今日の分は無料
+                  </span>
+                </div>
+                <h2 className="serif">
+                  今日使ったものを、
+                  <br />
+                  まとめて記録。
+                </h2>
+                <p className="body-copy">
+                  タイムラインの「＋」から、使ったものを選ぶだけ。
+                  <br />
+                  写真とコメントも、1つの投稿にまとめて残せます。
+                </p>
+                <ul className="check-list">
+                  <li>
+                    <Check size={17} aria-hidden="true" />
+                    記録した直後なら「取り消す」で元に戻せる
+                  </li>
+                  <li>
+                    <Check size={17} aria-hidden="true" />
+                    使用ログは、選んだものを並べた1枚の画像で共有も
+                  </li>
+                  <li>
+                    <Check size={17} aria-hidden="true" />
+                    過去の日付への記録と「前回の組み合わせ」などの候補はPro
+                  </li>
+                </ul>
+                <a href="/monoklog/support.html#faq-new" className="text-link">
+                  まとめて記録について詳しく
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+            <div className="new-more">
+              <span className="new-more-title">そのほかの1.7の改善</span>
+              <ul className="check-list">
+                <li>
+                  <Check size={16} aria-hidden="true" />
+                  毎日使うものを、使い始めてからの日数と1日あたりの費用で
+                </li>
+                <li>
+                  <Check size={16} aria-hidden="true" />
+                  価格帯・購入時期・購入先・使用回数・未登録の項目などで絞り込み
+                </li>
+                <li>
+                  <Check size={16} aria-hidden="true" />
+                  カラーの複数登録と、手放したものの「譲渡済み」
+                </li>
+                <li>
+                  <Check size={16} aria-hidden="true" />
+                  統計のランキングに写真、タイムラインを1つにまとめて見やすく
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
         <section
           id="features"
           className="section intro"
@@ -456,11 +625,13 @@ export default function Home() {
                   {[
                     "持ち物・欲しい物・手放した物を合計10件",
                     "1点につき写真6枚・使用記録・タイムライン",
+                    "今日使ったもののまとめて記録",
+                    "新品の扱い（保管用・手放す候補）と毎日使うもの",
                     "お手入れと保証の記録",
-                    "検索・絞り込み・並べ替え",
+                    "検索・細かな絞り込み・並べ替え",
                     "iPhone・iPadのiCloud同期",
                     "招待されたグループへの参加（ベータ版）",
-                    "商品カードの画像共有",
+                    "商品カード・使用ログの画像共有",
                     "バックアップの書き出し・読み込み",
                   ].map((item) => (
                     <li key={item}>
@@ -483,6 +654,8 @@ export default function Home() {
                 <ul className="check-list">
                   {[
                     "登録数の上限なし・広告なし",
+                    "未使用品の管理（眠っている物・保管用・手放す候補）",
+                    "まとめて記録の過去の日付・組み合わせの候補",
                     "詳しい使用分析と週・月・年の統計",
                     "カレンダー・カテゴリやブランド別の統計",
                     "ウィジェット・Siri・ショートカット",

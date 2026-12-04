@@ -4,6 +4,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { STORE_URL, asset } from "@/lib/content";
 const links = [
+  { href: "#new", label: "1.7の新機能" },
   { href: "#features", label: "できること" },
   { href: "#screens", label: "アプリの画面" },
   { href: "#plans", label: "無料とPro" },

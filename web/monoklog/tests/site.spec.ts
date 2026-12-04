@@ -13,6 +13,14 @@ test("static page hydrates without errors and every image loads", async ({
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "好きなものと、",
   );
+  await page.getByRole("link", { name: /NEW 1.7/ }).click();
+  await expect(page).toHaveURL(/#new$/);
+  await expect(
+    page.getByRole("heading", { name: /眠っていませんか？/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /まとめて記録。/ }),
+  ).toBeVisible();
   await page.getByRole("tab", { name: "欲しい物", exact: true }).click();
   await expect(page.getByRole("tabpanel")).toContainText(
     "次に迎えたいものも、",
