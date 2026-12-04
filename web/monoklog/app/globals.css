@@ -1743,46 +1743,6 @@ h2 {
   font-weight: 600;
   letter-spacing: 0.08em;
 }
-.new-section {
-  scroll-margin-top: 80px;
-}
-.new-row {
-  margin-top: 40px;
-}
-.new-row + .new-row {
-  margin-top: 24px;
-}
-.new-visual::before {
-  border-color: var(--line);
-}
-.new-row-flip .groups-visual {
-  order: 2;
-}
-.new-more {
-  margin-top: 48px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-.new-more-title {
-  display: block;
-  margin-bottom: 16px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.new-more .check-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 32px;
-}
-@media (max-width: 640px) {
-  .new-row-flip .groups-visual {
-    order: 0;
-  }
-  .new-more .check-list {
-    grid-template-columns: 1fr;
-  }
-}
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;

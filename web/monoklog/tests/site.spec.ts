@@ -15,14 +15,10 @@ test("static page hydrates without errors and every image loads", async ({
   );
   await page.getByRole("link", { name: /NEW 1.7/ }).click();
   await expect(page).toHaveURL(/#new$/);
-  await expect(
-    page.getByRole("heading", { name: /眠っていませんか？/ }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: /まとめて記録。/ }),
-  ).toBeVisible();
-  await page.getByRole("tab", { name: "欲しい物", exact: true }).click();
-  await expect(page.getByRole("tabpanel")).toContainText(
+  await expect(page.locator("#new")).toBeVisible();
+  const screens = page.locator("#screens");
+  await screens.getByRole("tab", { name: "欲しい物", exact: true }).click();
+  await expect(screens.getByRole("tabpanel")).toContainText(
     "次に迎えたいものも、",
   );
   const images = page.locator("img");
@@ -50,24 +46,24 @@ test("screen explorer supports arrow keys and every feature", async ({
   page,
 }) => {
   await page.goto("/monoklog/");
-  const first = page.getByRole("tab", { name: "持ち物", exact: true });
+  const screens = page.locator("#screens");
+  const first = screens.getByRole("tab", { name: "持ち物", exact: true });
   await first.focus();
   await first.press("ArrowRight");
   await expect(
-    page.getByRole("tab", { name: "使った記録", exact: true }),
+    screens.getByRole("tab", { name: "使った記録", exact: true }),
   ).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("思い出になる。");
-  const tabs = page
+  await expect(screens.getByRole("tabpanel")).toContainText("思い出になる。");
+  const tabs = screens
     .getByRole("tablist", { name: "紹介するアプリの画面" })
     .getByRole("tab");
   for (const tab of await tabs.all()) {
     await tab.click();
     await expect(tab).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("tabpanel")).toBeVisible();
-    await expect(page.getByRole("tabpanel").getByRole("img")).toHaveAttribute(
-      "alt",
-      /.+/,
-    );
+    await expect(screens.getByRole("tabpanel")).toBeVisible();
+    await expect(
+      screens.getByRole("tabpanel").getByRole("img"),
+    ).toHaveAttribute("alt", /.+/);
   }
 });
 
