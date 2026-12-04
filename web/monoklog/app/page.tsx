@@ -169,15 +169,15 @@ export default function Home() {
                   <strong>使うたび、愛着になる。</strong>
                 </div>
               </div>
-              <div className="mini-photo">
+              <figure className="mini-photo">
                 <img
                   src={asset("screens/iphone-05-timeline.jpg")}
                   width="640"
                   height="1390"
                   alt=""
                 />
-                <span>日々の記録も、一緒に。</span>
-              </div>
+                <figcaption>使った日の記録</figcaption>
+              </figure>
               <span className="hero-art-caption">COLLECT. USE. REMEMBER.</span>
             </BlurFade>
           </div>

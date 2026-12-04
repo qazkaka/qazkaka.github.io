@@ -372,28 +372,30 @@ h1 {
 .mini-photo {
   position: absolute;
   width: 150px;
-  height: 192px;
   left: -12px;
   bottom: 109px;
-  padding: 9px 9px 0;
-  background: var(--surface);
+  padding: 7px;
+  margin: 0;
   border: 1px solid var(--line);
-  transform: rotate(-11deg);
+  border-radius: 8px;
+  background: var(--surface);
+  transform: rotate(-7deg);
   box-shadow: 0 10px 25px #2e393215;
-  overflow: hidden;
   z-index: 3;
 }
 .mini-photo img {
   width: 100%;
-  height: 152px;
+  aspect-ratio: 6 / 7;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: center 10%;
+  border-radius: 3px;
 }
-.mini-photo span {
-  display: block;
+.mini-photo figcaption {
+  margin-top: 6px;
   text-align: center;
-  font-size: 10px;
-  padding-top: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 .hero-art-caption {
   position: absolute;
@@ -1128,10 +1130,6 @@ h2 {
     left: -4px;
     bottom: 115px;
     width: 128px;
-    height: 172px;
-  }
-  .mini-photo img {
-    height: 132px;
   }
   .floating-note {
     right: -12px;
@@ -1205,15 +1203,8 @@ h2 {
   }
   .mini-photo {
     width: 107px;
-    height: 143px;
     left: 0;
     bottom: 84px;
-  }
-  .mini-photo img {
-    height: 109px;
-  }
-  .mini-photo span {
-    font-size: 8px;
   }
   .floating-note {
     right: -10px;
@@ -1418,12 +1409,8 @@ h2 {
   }
   .mini-photo {
     width: 110px;
-    height: 145px;
     left: 8px;
     bottom: 67px;
-  }
-  .mini-photo img {
-    height: 113px;
   }
   .floating-note {
     bottom: 74px;
