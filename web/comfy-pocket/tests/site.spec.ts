@@ -88,7 +88,7 @@ for (const locale of ["en", "ja"] as Locale[]) {
     }
     const preview = page.locator("#version-1-1");
     await expect(preview.getByRole("heading", { level: 2 })).toHaveText(
-      locale === "ja" ? "バージョン1.1 プレビュー" : "Version 1.1 preview",
+      locale === "ja" ? "バージョン1.1の新機能" : "What’s new in version 1.1",
     );
     const previewImages = preview.getByRole("img");
     await expect(previewImages).toHaveCount(4);

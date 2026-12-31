@@ -2,9 +2,9 @@ import { asset, type Locale } from "@/lib/content";
 
 const preview = {
   ja: {
-    title: "バージョン1.1 プレビュー",
+    title: "バージョン1.1の新機能",
     intro:
-      "iPhone・iPhone Duo・iPad・Androidの1.1ビルドを、アプリ内のデモで撮影しました。",
+      "iPhone・iPad版をApp Storeで配信中です。画面はアプリ内のデモで撮影しました。Androidの画面は公開準備中のバージョンです。",
     screens: [
       {
         device: "iPhone",
@@ -20,7 +20,7 @@ const preview = {
         file: "ipad-02-server-status",
         title: "サーバーの状態を確認",
         description:
-          "GPU・メインメモリと実行待ちを確認できます。出力先のディスク空き容量の表示にはComfy Pocket Files 1.2以降が必要です。",
+          "GPU・メインメモリと実行待ちを確認できます。メモリの解放もできます。拡張ノードComfy Pocket Filesを入れると、出力先の空き容量（1.2以降）とGPU・CPUの温度（1.3以降）も表示します。",
         width: 1050,
         height: 1400,
       },
@@ -44,12 +44,12 @@ const preview = {
       },
     ],
     notes:
-      "画像にマスクを描いて編集範囲を指定したり、実行前に接続先にないノードやモデルを確認したりできます。サーバー上のPNGには、API形式の実行情報が埋め込まれていればワークフローとして取り込めるものもあります。",
+      "画像にマスクを描いて編集範囲を指定したり、実行前に接続先にないノードやモデルを確認したりできます。サーバー上のPNGには、API形式の実行情報が埋め込まれていればワークフローとして取り込めるものもあります。ほかのアプリの「共有」から画像を送って、そのまま入力に使うこともできます。",
   },
   en: {
-    title: "Version 1.1 preview",
+    title: "What’s new in version 1.1",
     intro:
-      "Screens from the iPhone, iPhone Duo, iPad, and Android 1.1 builds, captured using the in-app demo.",
+      "Now on the App Store for iPhone and iPad. Screens were captured using the in-app demo. The Android screen shows a pre-release version.",
     screens: [
       {
         device: "iPhone",
@@ -65,7 +65,7 @@ const preview = {
         file: "ipad-02-server-status",
         title: "Check your server",
         description:
-          "See GPU and system memory and the run queue. Disk space for the output folder requires Comfy Pocket Files 1.2 or later.",
+          "See GPU and system memory and the run queue, and free up memory. With the Comfy Pocket Files extension, you also see free space for the output folder (1.2 or later) and GPU and CPU temperatures (1.3 or later).",
         width: 1050,
         height: 1400,
       },
@@ -89,7 +89,7 @@ const preview = {
       },
     ],
     notes:
-      "Draw a mask to choose which part of an image to edit, and check for missing nodes or models before running. You can also import a workflow from a server PNG that contains API-format run data.",
+      "Draw a mask to choose which part of an image to edit, and check for missing nodes or models before running. You can also import a workflow from a server PNG that contains API-format run data, or share an image from another app and use it as input.",
   },
 } as const;
 
