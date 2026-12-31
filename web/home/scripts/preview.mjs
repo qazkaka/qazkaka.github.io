@@ -11,6 +11,7 @@ const types = {
   ".txt": "text/plain",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".webp": "image/webp",
   ".svg": "image/svg+xml",
 };
 createServer(async (req, res) => {

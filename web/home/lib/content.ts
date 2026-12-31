@@ -33,7 +33,7 @@ export const apps = [
     support: "/comfy-pocket/support.html",
     privacy: "/comfy-pocket/PrivacyPolicy.html",
     icon: "/comfy-pocket/images/icon-512.png",
-    screenshot: "/comfy-pocket/images/screens/ja/iphone-03-result.jpg",
+    screenshot: "/comfy-pocket/images/screens/ja/iphone-06-result.webp",
     screenshotAlt: "Comfy Pocketで生成した画像を確認する画面",
     detail:
       "ご利用にはPC上で動くComfyUIが必要です。Android版は公開準備中です。",
