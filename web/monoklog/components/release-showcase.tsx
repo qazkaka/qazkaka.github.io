@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   Check,
   FilePenLine,
@@ -42,7 +41,7 @@ const releaseFeatures = [
     plan: "無料",
     title: "書きかけは、\nあとで続ける。",
     description:
-      "登録の途中で手が止まったら「あとで続ける」。入力した内容と写真を残しておき、時間のあるときに続きから始められます。",
+      "登録の途中で手が止まったら、×から「あとで続ける」。入力した内容と写真を残しておき、時間のあるときに続きから始められます。",
     image: "iphone-13-drafts.jpg",
     alt: "途中のものの画面。登録の途中で残した4件を、写真・商品名・保存した日時とともに一覧で表示。",
     location: "コレクション → ＋ → 途中から始める",
@@ -52,32 +51,6 @@ const releaseFeatures = [
 ] as const;
 
 type ReleaseFeature = (typeof releaseFeatures)[number];
-
-const destinations = [
-  { id: "wishlist", label: "欲しい物", price: "予算・目安価格" },
-  { id: "owned", label: "持っている物", price: "購入価格" },
-] as const;
-
-const choices = [
-  {
-    id: "keep",
-    label: "あとで続ける",
-    result: "残す",
-    text: "入力した内容を残し、＋から再開できます。",
-  },
-  {
-    id: "discard",
-    label: "破棄する",
-    result: "消す",
-    text: "入力した内容を消して、画面を閉じます。",
-  },
-  {
-    id: "back",
-    label: "入力に戻る",
-    result: "続ける",
-    text: "そのまま入力を続けます。",
-  },
-] as const;
 
 const improvements = [
   {
@@ -101,66 +74,6 @@ const improvements = [
     text: "使用ログの詳細に商品の写真が並び、使った物がひと目でわかります。",
   },
 ] as const;
-
-function WebDemo() {
-  const [destination, setDestination] = useState<(typeof destinations)[number]>(
-    destinations[0],
-  );
-  return (
-    <div className={styles.demo}>
-      <p className={styles.demoLabel}>
-        登録先を選ぶ <span>サンプル</span>
-      </p>
-      <div className={styles.demoButtons} role="group" aria-label="登録先">
-        {destinations.map((option) => (
-          <button
-            type="button"
-            key={option.id}
-            aria-pressed={destination.id === option.id}
-            onClick={() => setDestination(option)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-      <p className={styles.demoResult} role="status">
-        <strong>¥12,800</strong>
-        <span>ページの価格を「{destination.price}」に入れます。</span>
-      </p>
-    </div>
-  );
-}
-
-function DraftDemo() {
-  const [choice, setChoice] = useState<(typeof choices)[number]>(choices[0]);
-  return (
-    <div className={styles.demo}>
-      <p className={styles.demoLabel}>
-        登録をやめるとき <span>サンプル</span>
-      </p>
-      <div
-        className={styles.demoButtons}
-        role="group"
-        aria-label="登録をやめるときの選択"
-      >
-        {choices.map((option) => (
-          <button
-            type="button"
-            key={option.id}
-            aria-pressed={choice.id === option.id}
-            onClick={() => setChoice(option)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-      <p className={styles.demoResult} role="status">
-        <strong>{choice.result}</strong>
-        <span>{choice.text}</span>
-      </p>
-    </div>
-  );
-}
 
 function FeatureVisual({ feature }: { feature: ReleaseFeature }) {
   const web = feature.id === "web";
@@ -270,7 +183,6 @@ export function ReleaseShowcase() {
                 <p className={styles.plan}>{feature.plan}</p>
                 <h3 className="heading">{feature.title}</h3>
                 <p className={styles.description}>{feature.description}</p>
-                {feature.id === "web" ? <WebDemo /> : <DraftDemo />}
                 <p className={styles.location}>
                   {feature.location}
                   <br />

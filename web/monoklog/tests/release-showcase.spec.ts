@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("release demos and screenshot enlargement work from the #new link", async ({
+test("release tabs and screenshot enlargement work from the #new link", async ({
   page,
 }) => {
   await page.goto("/monoklog/#new");
@@ -10,24 +10,9 @@ test("release demos and screenshot enlargement work from the #new link", async (
   const drafts = release.getByRole("tab", { name: /^途中から再開/ });
 
   await expect(web).toHaveAttribute("aria-selected", "true");
-  await expect(release.getByRole("status")).toContainText("予算・目安価格");
-  await release
-    .getByRole("button", { name: "持っている物", exact: true })
-    .click();
-  await expect(release.getByRole("status")).toContainText("購入価格");
-
   await web.press("ArrowRight");
   await expect(drafts).toBeFocused();
   await expect(drafts).toHaveAttribute("aria-selected", "true");
-  await expect(release.getByRole("status")).toContainText("＋から再開");
-  const discard = release.getByRole("button", {
-    name: "破棄する",
-    exact: true,
-  });
-  await discard.click();
-  await expect(discard).toHaveAttribute("aria-pressed", "true");
-  await expect(release.getByRole("status")).toContainText("消して");
-
   const enlarge = release.getByRole("button", {
     name: "途中から再開の画面を拡大",
   });

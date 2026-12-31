@@ -124,67 +124,6 @@
   font-size: 1rem;
   line-height: 1.85;
 }
-.demo {
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  background: var(--paper);
-}
-.demoLabel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.65rem;
-  margin: 0 0 0.6rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-.demoLabel span {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-.demoButtons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.demoButtons button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  min-height: 2.5rem;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 0.45rem;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 0.875rem;
-}
-.demoButtons button:hover {
-  border-color: var(--green);
-}
-.demoButtons button[aria-pressed="true"] {
-  color: var(--green);
-  background: var(--sage);
-  border-color: var(--green);
-  box-shadow: inset 0 -2px var(--green);
-}
-.demoResult {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-  margin: 0.6rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.demoResult strong {
-  color: var(--ink);
-  flex: none;
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
-}
 .location {
   margin: 1.15rem 0 0.4rem;
   color: var(--muted);
