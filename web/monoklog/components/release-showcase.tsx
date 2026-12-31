@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 import {
-  Archive,
-  BarChart3,
   Camera,
   Check,
+  FilePenLine,
   Glasses,
+  Globe,
   Headphones,
-  Layers,
-  ListFilter,
-  NotebookPen,
-  Repeat,
+  ImagePlus,
+  Images,
+  Scissors,
   Shirt,
   ShoppingBag,
+  Sparkles,
   X,
   ZoomIn,
 } from "lucide-react";
@@ -24,57 +24,41 @@ import styles from "./release-showcase.module.css";
 
 const releaseFeatures = [
   {
-    id: "unused",
-    label: "未使用品の管理",
-    tabNote: "買ったままの持ち物を見直す",
-    icon: Archive,
-    plan: "統計はPro・分類の設定は無料",
-    title: "買ったままのもの、\nこれからどうする？",
+    id: "web",
+    label: "Webから登録",
+    tabNote: "見つけた商品を、その場で残す",
+    icon: Globe,
+    plan: "無料",
+    title: "見つけたページから、\nそのまま登録。",
     description:
-      "新品のまま使っていないものを、購入からの期間やカテゴリ、ブランド別に確認。保管したいものや、手放したいものを整理できます。",
-    image: "iphone-10-unused.jpg",
-    alt: "未使用品の管理の実機画面。眠っている物の点数、購入額、最初に使うまでの平均日数と、購入からの期間ごとの内訳を表示。",
-    location: "統計 → 未使用品の管理",
-    detail: "分類は、持ち物の編集画面や長押しで設定できます。",
+      "Safariなどの共有ボタンで「ものクログ」を選ぶと、商品名・価格・写真をページから読み取ります。写真を選んで保存すれば、欲しい物リストにもすぐ追加できます。",
+    image: "iphone-12-web-register.jpg",
+    alt: "Webページから登録の画面。ページから読み取った写真の候補、商品名、目安価格と、「アプリで続きを入力」のボタンを表示。",
+    location: "Safariなど → 共有 → ものクログ",
+    detail:
+      "読み取れる内容はページによって変わります。読み取れない項目は手で入力できます。",
   },
   {
     id: "bulk",
-    label: "まとめて記録",
-    tabNote: "今日使ったものを一度に残す",
-    icon: NotebookPen,
-    plan: "今日の記録は無料・過去の日付や候補はPro",
-    title: "今日の持ち物を、\nひとつの記録に。",
+    label: "まとめて登録",
+    tabNote: "写真を選んで、一度に追加",
+    icon: ImagePlus,
+    plan: "無料（登録は合計10件まで）",
+    title: "写真を選んで、\nまとめて登録。",
     description:
-      "タイムラインの「＋」から使ったものを選んで、写真やコメントを添えて保存。使用回数がそれぞれ増え、記録は1つの投稿にまとまります。",
-    image: "iphone-11-bulk.jpg",
-    alt: "まとめて記録の実機画面。よく使う物を4点選び、前回の組み合わせと昨日と同じの候補を表示。",
-    location: "タイムライン → ＋ → まとめて記録",
-    detail:
-      "記録した直後なら取り消せます。選んだものを並べた画像でも共有できます。",
+      "持ち物の写真を選ぶと、1枚が1件に。あとは名前を入れるだけで、一度に登録できます。はじめてのコレクションづくりも、すいすい進みます。",
+    image: "iphone-13-bulk-register.jpg",
+    alt: "まとめて登録の画面。選んだ写真ごとに商品名とカテゴリを入力し、5件を一度に登録するところを表示。",
+    location: "コレクション → ＋ → 写真からまとめて登録",
+    detail: "同じ物の写真は、あとから1件にまとめられます。",
   },
 ] as const;
 
 type ReleaseFeature = (typeof releaseFeatures)[number];
 
-const categories = [
-  {
-    id: "sleeping",
-    label: "眠っている物",
-    count: 8,
-    hint: "まだ使う予定のある新品。",
-  },
-  {
-    id: "stored",
-    label: "保管用",
-    count: 2,
-    hint: "使う予定はなく、手元に残しておくもの。",
-  },
-  {
-    id: "release",
-    label: "手放す候補",
-    count: 2,
-    hint: "売る・譲るなど、手放すか検討しているもの。",
-  },
+const destinations = [
+  { id: "wishlist", label: "欲しい物", price: "予算・目安価格" },
+  { id: "owned", label: "持っている物", price: "購入価格" },
 ] as const;
 
 const items = [
@@ -86,55 +70,51 @@ const items = [
 
 const improvements = [
   {
-    title: "日数で振り返る",
-    icon: Repeat,
-    text: "毎日使うものは、使い始めてからの日数と1日あたりの費用で振り返れます。",
+    title: "情報を読み取る",
+    icon: Sparkles,
+    text: "参考リンクのページから、ブランドや型番を入力。Apple Intelligence対応の端末で使えます。",
   },
   {
-    title: "細かく絞り込む",
-    icon: ListFilter,
-    text: "価格帯、購入時期、購入先、使用回数、未登録の項目から探せます。",
+    title: "途中から続ける",
+    icon: FilePenLine,
+    text: "書きかけの登録を「あとで続ける」で残し、＋から再開できます。",
   },
   {
-    title: "持ち物の変化も残す",
-    icon: Layers,
-    text: "カラーを複数登録でき、手放したものには「譲渡済み」を選べます。",
+    title: "背景を切り抜く",
+    icon: Scissors,
+    text: "写真から商品だけを切り抜いて、白い背景に。処理は端末の中で行います（Pro）。",
   },
   {
-    title: "写真で振り返る",
-    icon: BarChart3,
-    text: "統計のランキングに写真を表示。タイムラインもひとつにまとめました。",
+    title: "共有写真を選ぶ",
+    icon: Images,
+    text: "買ったもの・使ったもの・使用ログに分けて、載せる写真を選べます。",
   },
 ] as const;
 
-function UnusedDemo() {
-  const [category, setCategory] = useState<(typeof categories)[number]>(
-    categories[0],
+function WebDemo() {
+  const [destination, setDestination] = useState<(typeof destinations)[number]>(
+    destinations[0],
   );
   return (
     <div className={styles.demo}>
       <p className={styles.demoLabel}>
-        分類プレビュー <span>サンプル</span>
+        登録先を選ぶ <span>サンプル</span>
       </p>
-      <div
-        className={styles.demoButtons}
-        role="group"
-        aria-label="未使用品の分類"
-      >
-        {categories.map((option) => (
+      <div className={styles.demoButtons} role="group" aria-label="登録先">
+        {destinations.map((option) => (
           <button
             type="button"
             key={option.id}
-            aria-pressed={category.id === option.id}
-            onClick={() => setCategory(option)}
+            aria-pressed={destination.id === option.id}
+            onClick={() => setDestination(option)}
           >
             {option.label}
           </button>
         ))}
       </div>
       <p className={styles.demoResult} role="status">
-        <strong>{category.count}点</strong>
-        <span>{category.hint}</span>
+        <strong>¥12,800</strong>
+        <span>ページの価格を「{destination.price}」に入れます。</span>
       </p>
     </div>
   );
@@ -152,13 +132,9 @@ function BulkDemo() {
   return (
     <div className={styles.demo}>
       <p className={styles.demoLabel}>
-        使ったものを選ぶ <span>サンプル</span>
+        写真を選ぶ <span>サンプル</span>
       </p>
-      <div
-        className={styles.demoButtons}
-        role="group"
-        aria-label="使ったものの選択"
-      >
+      <div className={styles.demoButtons} role="group" aria-label="写真の選択">
         {items.map(({ id, name, icon: Icon }) => (
           <button
             type="button"
@@ -172,11 +148,11 @@ function BulkDemo() {
         ))}
       </div>
       <p className={styles.demoResult} role="status">
-        <strong>{selected.length}点</strong>
+        <strong>{selected.length}件</strong>
         <span>
           {selected.length
-            ? "選んだものを1件の記録にまとめられます。"
-            : "使ったものを選んでみてください。"}
+            ? "選んだ写真を一度に登録できます。"
+            : "登録したい写真を選んでみてください。"}
         </span>
       </p>
     </div>
@@ -184,7 +160,7 @@ function BulkDemo() {
 }
 
 function FeatureVisual({ feature }: { feature: ReleaseFeature }) {
-  const unused = feature.id === "unused";
+  const web = feature.id === "web";
   const src = asset(`screens/${feature.image}`);
   return (
     <figure className={styles.visual} data-feature={feature.id}>
@@ -198,18 +174,18 @@ function FeatureVisual({ feature }: { feature: ReleaseFeature }) {
         />
       </div>
       <div className={styles.annotation}>
-        {unused ? (
+        {web ? (
           <ShoppingBag size={19} aria-hidden="true" />
         ) : (
           <Check size={19} aria-hidden="true" />
         )}
         <div>
-          <span>{unused ? "眠っている物の購入額" : "今日使ったもの"}</span>
-          <strong>{unused ? "¥63,900" : "4点を1つの投稿に"}</strong>
+          <span>{web ? "ページから読み取り" : "写真を選ぶだけ"}</span>
+          <strong>{web ? "写真・名前・価格" : "5件をまとめて登録"}</strong>
         </div>
       </div>
       <figcaption className={styles.caption}>
-        <span>アプリの実際の画面 · サンプルデータ</span>
+        <span>アプリの画面 · サンプルデータ</span>
         <Dialog.Root>
           <Dialog.Trigger asChild>
             <button
@@ -253,21 +229,21 @@ export function ReleaseShowcase() {
       <div className="shell">
         <div className={styles.intro}>
           <div>
-            <p className={styles.version}>バージョン 1.7</p>
+            <p className={styles.version}>バージョン 1.8</p>
             <h2 id="new-title" className="heading">
-              持ち物を見直す。
+              見つけたら、
               <br />
-              使った日を残す。
+              すぐ残せる。
             </h2>
           </div>
           <p className={styles.lead}>
-            買ったままのものを見つける「未使用品の管理」と、今日の持ち物を一度に残せる「まとめて記録」を追加しました。
+            商品のページから登録できる「Webから登録」と、写真を選んで一度に追加できる「まとめて登録」が加わりました。
           </p>
         </div>
-        <Tabs defaultValue="unused" className={styles.showcase}>
+        <Tabs defaultValue="web" className={styles.showcase}>
           <TabsList
             className={styles.tabs}
-            aria-label="バージョン1.7で追加された機能"
+            aria-label="バージョン1.8で追加された機能"
           >
             {releaseFeatures.map(({ id, label, icon: Icon, tabNote }) => (
               <TabsTrigger value={id} key={id} className={styles.tab}>
@@ -291,7 +267,7 @@ export function ReleaseShowcase() {
                 <p className={styles.plan}>{feature.plan}</p>
                 <h3 className="heading">{feature.title}</h3>
                 <p className={styles.description}>{feature.description}</p>
-                {feature.id === "unused" ? <UnusedDemo /> : <BulkDemo />}
+                {feature.id === "web" ? <WebDemo /> : <BulkDemo />}
                 <p className={styles.location}>
                   {feature.location}
                   <br />
@@ -301,7 +277,7 @@ export function ReleaseShowcase() {
                   className={styles.help}
                   href="/monoklog/support.html#faq-new"
                 >
-                  1.7の使い方を見る
+                  1.8の使い方を見る
                 </a>
               </div>
               <FeatureVisual feature={feature} />
@@ -310,13 +286,13 @@ export function ReleaseShowcase() {
         </Tabs>
         <noscript>
           <p className={styles.fallback}>
-            まとめて記録の手順は
-            <a href="/monoklog/support.html#faq-new">1.7のサポート</a>
+            Webから登録・まとめて登録の手順は
+            <a href="/monoklog/support.html#faq-new">1.8のサポート</a>
             で確認できます。
           </p>
         </noscript>
         <div className={styles.more}>
-          <h3>そのほかの1.7の改善</h3>
+          <h3>そのほかの1.8の改善</h3>
           <ul>
             {improvements.map(({ title, text, icon: Icon }) => (
               <li key={title}>

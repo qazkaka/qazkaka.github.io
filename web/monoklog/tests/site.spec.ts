@@ -13,7 +13,7 @@ test("static page hydrates without errors and every image loads", async ({
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "好きなものと、",
   );
-  await page.getByRole("link", { name: /NEW 1.7/ }).click();
+  await page.getByRole("link", { name: /NEW 1.8/ }).click();
   await expect(page).toHaveURL(/#new$/);
   await expect(page.locator("#new")).toBeVisible();
   const screens = page.locator("#screens");

@@ -119,8 +119,8 @@ export default function Home() {
                 持ち物と、使った日の記録帳
               </div>
               <a href="#new" className="hero-news">
-                <span className="hero-news-tag">NEW 1.7</span>
-                <span>未使用品管理・まとめて記録</span>
+                <span className="hero-news-tag">NEW 1.8</span>
+                <span>Webページ・写真から登録</span>
               </a>
               <h1 id="hero-title" className="heading">
                 好きなものと、
@@ -483,6 +483,7 @@ export default function Home() {
                 <ul className="check-list">
                   {[
                     "持ち物・欲しい物・手放した物を合計10件",
+                    "Webページからの登録・写真からまとめて登録",
                     "1点につき写真6枚・使用記録・タイムライン",
                     "今日使ったもののまとめて記録",
                     "新品の扱い（保管用・手放す候補）と毎日使うもの",
@@ -520,6 +521,7 @@ export default function Home() {
                     "ウィジェット・Siri・ショートカット",
                     "お手入れ・保証期限のお知らせ",
                     "グループの作成（10人まで・ベータ版）",
+                    "写真の背景の切り抜き",
                     "共有画像と配色のカスタマイズ",
                     "絞り込みの保存・iCloud自動バックアップ",
                   ].map((item) => (
