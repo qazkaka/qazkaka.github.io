@@ -2,16 +2,12 @@
 
 import { useState } from "react";
 import {
-  Camera,
   Check,
   FilePenLine,
-  Glasses,
   Globe,
-  Headphones,
-  ImagePlus,
+  History,
   Images,
   Scissors,
-  Shirt,
   ShoppingBag,
   Sparkles,
   X,
@@ -39,18 +35,19 @@ const releaseFeatures = [
       "読み取れる内容はページによって変わります。読み取れない項目は手で入力できます。",
   },
   {
-    id: "bulk",
-    label: "まとめて登録",
-    tabNote: "写真を選んで、一度に追加",
-    icon: ImagePlus,
-    plan: "無料（登録は合計10件まで）",
-    title: "写真を選んで、\nまとめて登録。",
+    id: "drafts",
+    label: "途中から再開",
+    tabNote: "書きかけを残して、あとで続ける",
+    icon: FilePenLine,
+    plan: "無料",
+    title: "書きかけは、\nあとで続ける。",
     description:
-      "持ち物の写真を選ぶと、1枚が1件に。あとは名前を入れるだけで、一度に登録できます。はじめてのコレクションづくりも、すいすい進みます。",
-    image: "iphone-13-bulk-register.jpg",
-    alt: "まとめて登録の画面。選んだ写真ごとに商品名とカテゴリを入力し、5件を一度に登録するところを表示。",
-    location: "コレクション → ＋ → 写真からまとめて登録",
-    detail: "同じ物の写真は、あとから1件にまとめられます。",
+      "登録の途中で手が止まったら「あとで続ける」。入力した内容と写真を残しておき、時間のあるときに続きから始められます。",
+    image: "iphone-13-drafts.jpg",
+    alt: "途中のものの画面。登録の途中で残した4件を、写真・商品名・保存した日時とともに一覧で表示。",
+    location: "コレクション → ＋ → 途中から始める",
+    detail:
+      "途中の内容はその端末だけに残り、iCloud同期やアプリのバックアップには含まれません。",
   },
 ] as const;
 
@@ -61,11 +58,25 @@ const destinations = [
   { id: "owned", label: "持っている物", price: "購入価格" },
 ] as const;
 
-const items = [
-  { id: "shoes", name: "スニーカー", icon: Shirt },
-  { id: "camera", name: "カメラ", icon: Camera },
-  { id: "headphones", name: "ヘッドホン", icon: Headphones },
-  { id: "glasses", name: "眼鏡", icon: Glasses },
+const choices = [
+  {
+    id: "keep",
+    label: "あとで続ける",
+    result: "残す",
+    text: "入力した内容を残し、＋から再開できます。",
+  },
+  {
+    id: "discard",
+    label: "破棄する",
+    result: "消す",
+    text: "入力した内容を消して、画面を閉じます。",
+  },
+  {
+    id: "back",
+    label: "入力に戻る",
+    result: "続ける",
+    text: "そのまま入力を続けます。",
+  },
 ] as const;
 
 const improvements = [
@@ -73,11 +84,6 @@ const improvements = [
     title: "情報を読み取る",
     icon: Sparkles,
     text: "参考リンクのページから、ブランドや型番を入力。Apple Intelligence対応の端末で使えます。",
-  },
-  {
-    title: "途中から続ける",
-    icon: FilePenLine,
-    text: "書きかけの登録を「あとで続ける」で残し、＋から再開できます。",
   },
   {
     title: "背景を切り抜く",
@@ -88,6 +94,11 @@ const improvements = [
     title: "共有写真を選ぶ",
     icon: Images,
     text: "買ったもの・使ったもの・使用ログに分けて、載せる写真を選べます。",
+  },
+  {
+    title: "使用ログに写真",
+    icon: History,
+    text: "使用ログの詳細に商品の写真が並び、使った物がひと目でわかります。",
   },
 ] as const;
 
@@ -120,40 +131,32 @@ function WebDemo() {
   );
 }
 
-function BulkDemo() {
-  const [selected, setSelected] = useState<string[]>([]);
-  function toggle(id: string) {
-    setSelected((current) =>
-      current.includes(id)
-        ? current.filter((item) => item !== id)
-        : [...current, id],
-    );
-  }
+function DraftDemo() {
+  const [choice, setChoice] = useState<(typeof choices)[number]>(choices[0]);
   return (
     <div className={styles.demo}>
       <p className={styles.demoLabel}>
-        写真を選ぶ <span>サンプル</span>
+        登録をやめるとき <span>サンプル</span>
       </p>
-      <div className={styles.demoButtons} role="group" aria-label="写真の選択">
-        {items.map(({ id, name, icon: Icon }) => (
+      <div
+        className={styles.demoButtons}
+        role="group"
+        aria-label="登録をやめるときの選択"
+      >
+        {choices.map((option) => (
           <button
             type="button"
-            key={id}
-            aria-pressed={selected.includes(id)}
-            onClick={() => toggle(id)}
+            key={option.id}
+            aria-pressed={choice.id === option.id}
+            onClick={() => setChoice(option)}
           >
-            <Icon size={15} aria-hidden="true" />
-            {name}
+            {option.label}
           </button>
         ))}
       </div>
       <p className={styles.demoResult} role="status">
-        <strong>{selected.length}件</strong>
-        <span>
-          {selected.length
-            ? "選んだ写真を一度に登録できます。"
-            : "登録したい写真を選んでみてください。"}
-        </span>
+        <strong>{choice.result}</strong>
+        <span>{choice.text}</span>
       </p>
     </div>
   );
@@ -180,8 +183,8 @@ function FeatureVisual({ feature }: { feature: ReleaseFeature }) {
           <Check size={19} aria-hidden="true" />
         )}
         <div>
-          <span>{web ? "ページから読み取り" : "写真を選ぶだけ"}</span>
-          <strong>{web ? "写真・名前・価格" : "5件をまとめて登録"}</strong>
+          <span>{web ? "ページから読み取り" : "途中のもの"}</span>
+          <strong>{web ? "写真・名前・価格" : "4件を続きから"}</strong>
         </div>
       </div>
       <figcaption className={styles.caption}>
@@ -237,7 +240,7 @@ export function ReleaseShowcase() {
             </h2>
           </div>
           <p className={styles.lead}>
-            商品のページから登録できる「Webから登録」と、写真を選んで一度に追加できる「まとめて登録」が加わりました。
+            商品のページから登録できる「Webから登録」と、書きかけを残しておける「途中から再開」が加わりました。
           </p>
         </div>
         <Tabs defaultValue="web" className={styles.showcase}>
@@ -267,7 +270,7 @@ export function ReleaseShowcase() {
                 <p className={styles.plan}>{feature.plan}</p>
                 <h3 className="heading">{feature.title}</h3>
                 <p className={styles.description}>{feature.description}</p>
-                {feature.id === "web" ? <WebDemo /> : <BulkDemo />}
+                {feature.id === "web" ? <WebDemo /> : <DraftDemo />}
                 <p className={styles.location}>
                   {feature.location}
                   <br />
@@ -286,7 +289,7 @@ export function ReleaseShowcase() {
         </Tabs>
         <noscript>
           <p className={styles.fallback}>
-            Webから登録・まとめて登録の手順は
+            Webから登録・途中から再開の手順は
             <a href="/monoklog/support.html#faq-new">1.8のサポート</a>
             で確認できます。
           </p>

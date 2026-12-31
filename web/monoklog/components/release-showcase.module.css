@@ -221,7 +221,7 @@
     radial-gradient(ellipse at 68% 4%, var(--stage-edge), transparent 68%),
     var(--stage);
 }
-.visual[data-feature="bulk"] {
+.visual[data-feature="drafts"] {
   --stage: #713e32;
   --stage-edge: #925849;
   --paper-card: #faeadf;
@@ -260,7 +260,7 @@
     0 0 0 1px #fff4;
   transform: rotate(7deg);
 }
-.visual[data-feature="bulk"] .phone {
+.visual[data-feature="drafts"] .phone {
   transform: rotate(-7deg);
 }
 .phone img {
@@ -296,7 +296,7 @@
   color: var(--card-ink);
   box-shadow: 0 0.75rem 2rem #0004;
 }
-.visual[data-feature="bulk"] .annotation {
+.visual[data-feature="drafts"] .annotation {
   right: auto;
   left: 5%;
 }

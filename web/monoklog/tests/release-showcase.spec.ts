@@ -7,7 +7,7 @@ test("release demos and screenshot enlargement work from the #new link", async (
   await page.goto("/monoklog/#new");
   const release = page.getByRole("region", { name: /すぐ残せる/ });
   const web = release.getByRole("tab", { name: /^Webから登録/ });
-  const bulk = release.getByRole("tab", { name: /^まとめて登録/ });
+  const drafts = release.getByRole("tab", { name: /^途中から再開/ });
 
   await expect(web).toHaveAttribute("aria-selected", "true");
   await expect(release.getByRole("status")).toContainText("予算・目安価格");
@@ -17,23 +17,22 @@ test("release demos and screenshot enlargement work from the #new link", async (
   await expect(release.getByRole("status")).toContainText("購入価格");
 
   await web.press("ArrowRight");
-  await expect(bulk).toBeFocused();
-  await expect(bulk).toHaveAttribute("aria-selected", "true");
-  const camera = release.getByRole("button", { name: "カメラ", exact: true });
-  await camera.click();
-  await release
-    .getByRole("button", { name: "ヘッドホン", exact: true })
-    .click();
-  await expect(release.getByRole("status")).toContainText("2件");
-  await camera.click();
-  await expect(camera).toHaveAttribute("aria-pressed", "false");
-  await expect(release.getByRole("status")).toContainText("1件");
+  await expect(drafts).toBeFocused();
+  await expect(drafts).toHaveAttribute("aria-selected", "true");
+  await expect(release.getByRole("status")).toContainText("＋から再開");
+  const discard = release.getByRole("button", {
+    name: "破棄する",
+    exact: true,
+  });
+  await discard.click();
+  await expect(discard).toHaveAttribute("aria-pressed", "true");
+  await expect(release.getByRole("status")).toContainText("消して");
 
   const enlarge = release.getByRole("button", {
-    name: "まとめて登録の画面を拡大",
+    name: "途中から再開の画面を拡大",
   });
   await enlarge.click();
-  const dialog = page.getByRole("dialog", { name: "まとめて登録" });
+  const dialog = page.getByRole("dialog", { name: "途中から再開" });
   await expect(dialog.getByRole("img")).toBeVisible();
   await expect
     .poll(() =>
@@ -56,7 +55,7 @@ for (const colorScheme of ["light", "dark"] as const) {
   }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto("/monoklog/#new");
-    for (const name of [/^Webから登録/, /^まとめて登録/]) {
+    for (const name of [/^Webから登録/, /^途中から再開/]) {
       await page.locator("#new").getByRole("tab", { name }).click();
       const { violations } = await new AxeBuilder({ page })
         .include("#new")

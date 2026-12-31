@@ -120,7 +120,7 @@ export default function Home() {
               </div>
               <a href="#new" className="hero-news">
                 <span className="hero-news-tag">NEW 1.8</span>
-                <span>Webページ・写真から登録</span>
+                <span>Webから登録・途中から再開</span>
               </a>
               <h1 id="hero-title" className="heading">
                 好きなものと、
@@ -483,7 +483,7 @@ export default function Home() {
                 <ul className="check-list">
                   {[
                     "持ち物・欲しい物・手放した物を合計10件",
-                    "Webページからの登録・写真からまとめて登録",
+                    "Webページからの登録・途中からの再開",
                     "1点につき写真6枚・使用記録・タイムライン",
                     "今日使ったもののまとめて記録",
                     "新品の扱い（保管用・手放す候補）と毎日使うもの",
