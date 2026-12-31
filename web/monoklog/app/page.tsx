@@ -122,7 +122,7 @@ export default function Home() {
                 <span className="hero-news-tag">NEW 1.7</span>
                 <span>未使用品管理・まとめて記録</span>
               </a>
-              <h1 id="hero-title" className="serif">
+              <h1 id="hero-title" className="heading">
                 好きなものと、
                 <br />
                 長く、<span className="hero-accent">いい関係</span>を。
@@ -211,7 +211,7 @@ export default function Home() {
               </span>
             </div>
             <div className="intro-grid">
-              <h2 id="intro-title" className="serif">
+              <h2 id="intro-title" className="heading">
                 持っているものを、
                 <br />
                 もっと<span className="underline-accent">好きになる。</span>
@@ -286,7 +286,7 @@ export default function Home() {
               </span>
             </div>
             <div className="section-heading">
-              <h2 id="screens-title" className="serif">
+              <h2 id="screens-title" className="heading">
                 あなたの「好き」を、
                 <br className="mobile-break" />
                 ひとつの場所に。
@@ -304,7 +304,7 @@ export default function Home() {
           <div className="shell usage-grid">
             <div>
               <span className="section-label">RECORDS BECOME INSIGHTS</span>
-              <h2 id="usage-title" className="serif">
+              <h2 id="usage-title" className="heading">
                 「買ってよかった」が、
                 <br />
                 見えてくる。
@@ -355,7 +355,7 @@ export default function Home() {
               <div>
                 <span className="feature-badge">グループ · ベータ版</span>
               </div>
-              <h2 id="groups-title" className="serif">
+              <h2 id="groups-title" className="heading">
                 好きなものの話を、
                 <br />
                 好きな人たちと。
@@ -400,7 +400,7 @@ export default function Home() {
             <div className="sync-heading">
               <div>
                 <span className="section-label">AT HOME. ON THE GO.</span>
-                <h2 id="sync-title" className="serif">
+                <h2 id="sync-title" className="heading">
                   外ではiPhone。
                   <br />
                   家では、iPadでゆっくり。
@@ -437,7 +437,7 @@ export default function Home() {
               <span className="section-label">03 — THE LITTLE DETAILS</span>
             </div>
             <div className="section-heading">
-              <h2 id="extras-title" className="serif">
+              <h2 id="extras-title" className="heading">
                 小さなところまで、
                 <br className="mobile-break" />
                 心地よく。
@@ -465,7 +465,7 @@ export default function Home() {
               <span className="section-label">04 — FIND YOUR PLAN</span>
             </div>
             <div className="section-heading">
-              <h2 id="pro-title" className="serif">
+              <h2 id="pro-title" className="heading">
                 まずは無料で。
                 <br />
                 もっと楽しむなら、Pro。
@@ -550,7 +550,7 @@ export default function Home() {
           <div className="shell faq-grid">
             <div>
               <span className="section-label">05 — QUESTIONS & ANSWERS</span>
-              <h2 id="faq-title" className="serif">
+              <h2 id="faq-title" className="heading">
                 気になること。
               </h2>
               <p className="body-copy">使い始める前の疑問をまとめました。</p>
@@ -573,7 +573,7 @@ export default function Home() {
               loading="lazy"
             />
             <span className="section-label">YOUR THINGS. YOUR STORIES.</span>
-            <h2 id="closing-title" className="serif">
+            <h2 id="closing-title" className="heading">
               お気に入りとの毎日に、
               <br />
               小さな記録を。

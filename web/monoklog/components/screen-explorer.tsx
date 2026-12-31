@@ -36,7 +36,7 @@ export function ScreenExplorer() {
               {screen.number} / YOUR EVERYDAY COLLECTION
             </span>
             <span className="feature-badge">{screen.plan}</span>
-            <h3 className="serif">{screen.title}</h3>
+            <h3 className="heading">{screen.title}</h3>
             <p>{screen.description}</p>
             <ul className="check-list">
               {screen.points.map((point) => (

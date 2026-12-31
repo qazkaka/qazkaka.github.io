@@ -254,7 +254,7 @@ export function ReleaseShowcase() {
         <div className={styles.intro}>
           <div>
             <p className={styles.version}>バージョン 1.7</p>
-            <h2 id="new-title" className="serif">
+            <h2 id="new-title" className="heading">
               持ち物を見直す。
               <br />
               使った日を残す。
@@ -289,7 +289,7 @@ export function ReleaseShowcase() {
             >
               <div className={styles.copy}>
                 <p className={styles.plan}>{feature.plan}</p>
-                <h3 className="serif">{feature.title}</h3>
+                <h3 className="heading">{feature.title}</h3>
                 <p className={styles.description}>{feature.description}</p>
                 {feature.id === "unused" ? <UnusedDemo /> : <BulkDemo />}
                 <p className={styles.location}>

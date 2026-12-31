@@ -38,7 +38,11 @@ test("policy contents link to the original sections and to support", async ({
   page,
 }) => {
   await page.goto("/monoklog/PrivacyPolicy.html");
-  await expect(page.locator("time")).toHaveAttribute("datetime", "2026-11-23");
+  // 更新のたびに直さなくて済むよう、表示している日付と一致することだけを確かめます。
+  const updated = page.locator("time");
+  await expect(updated).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
+  const date = (await updated.getAttribute("datetime"))!;
+  await expect(updated).toHaveText(date.replaceAll("-", "/"));
   const contents = page.getByRole("navigation", { name: "目次" });
   await expect(contents.getByRole("link")).toHaveCount(10);
   await contents.getByRole("link", { name: "8. 保存期間と削除" }).click();
